@@ -6,7 +6,6 @@ import {
   OrgRecord,
   PairRecord,
   CLAN_SWATCH,
-  STATUS_COLOR,
   GROUP_NOTES,
   fmt,
   fmtDate,
@@ -23,6 +22,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { Skull } from 'lucide-react';
+import { RansomGroupBadge, CountryFlagBadge } from './IntelBadges';
 
 export type DrawerCardItem =
   | { type: 'group'; name: string }
@@ -115,7 +116,7 @@ export const FieldGuideDrawer: React.FC<FieldGuideDrawerProps> = ({
           {current?.type === 'victim' && (
             <VictimCardContent
               data={data}
-              victim={current.victim}
+              victim={data.victims[current.victim.id] || current.victim}
               onPush={onPush}
             />
           )}
@@ -385,20 +386,16 @@ const VictimCardContent: React.FC<{
   data: UnifiedData;
   victim: VictimRecord;
   onPush: (item: DrawerCardItem) => void;
-}> = ({ data, victim: v, onPush }) => {
-  const g = data.gm.get(v.g);
-  const statusCol = g ? STATUS_COLOR[g.fgStatus] || '#7b7365' : '#7b7365';
-
+}> = ({ victim: v, onPush }) => {
   return (
     <div>
-      <div className="card-kicker">
-        <span className="dot" style={{ background: statusCol }} />
-        Specimen · Claimed by {v.g}
+      <div className="flex items-center gap-2 flex-wrap">
+        <RansomGroupBadge name={v.g} />
+        {v.c && <CountryFlagBadge code={v.c} showName />}
       </div>
       <h3>{v.t || 'Unnamed victim'}</h3>
       <div className="card-sub">
-        Published {fmtDate(v.d)}
-        {v.c ? ` · ${cname(v.c)} (${v.c})` : ''} · {v.a || 'Unclassified'}
+        Published {fmtDate(v.d)} · {v.a || 'Unclassified'}
       </div>
       {v.desc && <p className="text-[13.5px] leading-relaxed my-2 text-(--fg-ink-2)">{v.desc}</p>}
 
@@ -406,15 +403,26 @@ const VictimCardContent: React.FC<{
         <div className="kv">
           <div className="k">Claiming group</div>
           <div
-            className="v text-[15px] cursor-pointer underline"
+            className="v text-[14px] cursor-pointer text-red-600 dark:text-red-400 inline-flex items-center gap-1 hover:underline"
             onClick={() => onPush({ type: 'group', name: v.g })}
           >
-            {v.g} →
+            <Skull className="size-3.5 shrink-0" />
+            <span>{v.g} →</span>
           </div>
         </div>
         <div className="kv">
           <div className="k">Discovery date</div>
           <div className="v text-[15px]">{v.d || '—'}</div>
+        </div>
+        <div className="kv">
+          <div className="k">Country</div>
+          <div className="v text-[13.5px]">
+            {v.c ? <CountryFlagBadge code={v.c} showName /> : '—'}
+          </div>
+        </div>
+        <div className="kv">
+          <div className="k">Sector</div>
+          <div className="v text-[13.5px]">{v.a || 'Unclassified'}</div>
         </div>
         <div className="kv">
           <div className="k">Website</div>

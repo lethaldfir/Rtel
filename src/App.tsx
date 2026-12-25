@@ -15,13 +15,25 @@ import {
 import { EcosystemView } from './components/EcosystemView';
 import { LineageView } from './components/LineageView';
 import { FieldGuideDrawer, DrawerCardItem } from './components/FieldGuideDrawer';
+import {
+  exportFullWorkbookXlsx,
+  exportVictimsCsv,
+  exportGroupsCsv,
+  exportBreachesCsv
+} from './services/exportData';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import {
-  Shield,
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator
+} from '@/components/ui/dropdown-menu';
+import {
   Compass,
   LayoutGrid,
   Database,
@@ -31,7 +43,10 @@ import {
   Moon,
   AlertCircle,
   Building2,
-  RefreshCw
+  RefreshCw,
+  Download,
+  FileSpreadsheet,
+  FileText
 } from 'lucide-react';
 
 type MainView = 'explore' | 'compare' | 'groups' | 'victims' | 'breaches' | 'ecosystem' | 'lineage';
@@ -40,6 +55,7 @@ export function App() {
   const [data, setData] = useState<UnifiedData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [refreshNotice, setRefreshNotice] = useState<string | null>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     try {
@@ -117,6 +133,27 @@ export function App() {
     }
   }, [refreshing]);
 
+  const handleExport = useCallback(
+    (kind: 'xlsx' | 'victims' | 'groups' | 'breaches') => {
+      if (!data || exporting) return;
+      setExporting(true);
+      setRefreshNotice(null);
+      window.setTimeout(() => {
+        try {
+          if (kind === 'xlsx') exportFullWorkbookXlsx(data);
+          else if (kind === 'victims') exportVictimsCsv(data);
+          else if (kind === 'groups') exportGroupsCsv(data);
+          else exportBreachesCsv(data);
+        } catch (err: any) {
+          setRefreshNotice(err?.message || 'Export failed.');
+        } finally {
+          setExporting(false);
+        }
+      }, 20);
+    },
+    [data, exporting]
+  );
+
   const showTip = useCallback((ev: React.MouseEvent, html: string) => {
     const pad = 14;
     const x = Math.min(window.innerWidth - 270, ev.clientX + pad);
@@ -193,9 +230,11 @@ export function App() {
         aria-live="polite"
       >
         <div className="flex flex-col items-center gap-2 text-center">
-          <div className="size-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-md">
-            <Shield className="size-5 animate-pulse" />
-          </div>
+          <img
+            src="/lethaldfir-logo.svg"
+            alt="LethalDFIR"
+            className="size-10 rounded-xl shadow-md animate-pulse"
+          />
           <div className="font-heading font-semibold text-base">
             Unpacking ransomware intelligence snapshot…
           </div>
@@ -231,9 +270,11 @@ export function App() {
               setView('explore');
             }}
           >
-            <span className="size-7 rounded-lg bg-primary text-primary-foreground inline-flex items-center justify-center shadow-xs">
-              <Shield className="size-4" />
-            </span>
+            <img
+              src="/lethaldfir-logo.svg"
+              alt="LethalDFIR"
+              className="size-7 rounded-md shadow-xs shrink-0"
+            />
             <span>LethalDFIR</span>
             <span className="hidden xl:inline font-sans font-medium text-xs text-muted-foreground pl-2 border-l">
               Ransomware Intelligence
@@ -254,13 +295,53 @@ export function App() {
               variant="outline"
               size="sm"
               className="h-8 gap-1.5 px-2.5 text-xs whitespace-nowrap shrink-0"
-              title="Fetch latest live feeds from ransomware.live"
+              title="Fetch latest live feeds from ransomware.live & HaveIBeenPwned"
               onClick={handleRefreshLive}
               disabled={refreshing}
             >
               <RefreshCw className={`size-3.5 ${refreshing ? 'animate-spin' : ''}`} />
               <span className="hidden md:inline">{refreshing ? 'Updating…' : 'Sync Live'}</span>
             </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="h-8 gap-1.5 px-2.5 text-xs whitespace-nowrap shrink-0"
+                    title="Export full dataset as Excel (.xlsx) or CSV"
+                    disabled={exporting}
+                  />
+                }
+              >
+                <Download className={`size-3.5 ${exporting ? 'animate-pulse' : ''}`} />
+                <span className="hidden md:inline">{exporting ? 'Exporting…' : 'Export'}</span>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-60">
+                <DropdownMenuItem onClick={() => handleExport('xlsx')}>
+                  <FileSpreadsheet className="size-4 text-emerald-600" />
+                  <div className="flex flex-col">
+                    <span className="font-medium text-xs">Full Excel Workbook (.xlsx)</span>
+                    <span className="text-[11px] text-muted-foreground">
+                      Victims, Groups &amp; Breaches tabs
+                    </span>
+                  </div>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => handleExport('victims')}>
+                  <FileText className="size-4 text-muted-foreground" />
+                  <span className="text-xs">Victims CSV ({fmt(data.victims.length)})</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleExport('groups')}>
+                  <FileText className="size-4 text-muted-foreground" />
+                  <span className="text-xs">Groups CSV ({fmt(data.groups.length)})</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleExport('breaches')}>
+                  <FileText className="size-4 text-muted-foreground" />
+                  <span className="text-xs">Data Breaches CSV ({fmt(data.breaches.length)})</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Button
               variant="outline"
               size="icon-sm"

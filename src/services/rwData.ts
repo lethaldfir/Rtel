@@ -14,8 +14,30 @@ export interface BreachRecord {
   victims: VictimRecord[];
 }
 
+export type EnrichableField = 'country' | 'sector' | 'website';
+
+export interface EnrichmentSource {
+  url: string;
+  title: string;
+}
+
+export interface VictimEnrichment {
+  key: string;
+  status: 'enriched' | 'not_found' | 'skipped';
+  country: string | null;
+  sector: string | null;
+  website: string | null;
+  filledFields?: EnrichableField[];
+  confidence: 'high' | 'medium' | 'low' | 'none';
+  reason: string;
+  notes: string;
+  sources: EnrichmentSource[];
+  enrichedAt: string;
+}
+
 export interface VictimRecord {
   id: number;
+  enrichKey: string;
   // Explorer fields
   title: string;
   group: string;
@@ -32,6 +54,7 @@ export interface VictimRecord {
   dn: number;
   mi: number;
   breaches: BreachRecord[];
+  enrichment?: VictimEnrichment;
   // Field-guide alias fields
   t: string;
   g: string;
@@ -196,6 +219,7 @@ export interface UnifiedData {
   CLAN: Map<string, number>;
   HUE: Map<string, string>;
   FAM: FamilyMatch[];
+  enrichments: Map<string, VictimEnrichment>;
 }
 
 export const PAL = [
@@ -558,17 +582,111 @@ export function canon(v: VictimRecord): string | null {
 
 // IndexedDB Cache Layer
 const IDB_NAME = 'lethal-dfir-cache';
+const IDB_VERSION = 2;
 const IDB_STORE = 'snapshots';
-const IDB_KEY = 'raw_v2';
-const MIN_SNAPSHOT_ASOF = '2026-11-18';
+const IDB_ENRICH_STORE = 'enrichments';
+const IDB_KEY = 'raw_v5';
+const MIN_SNAPSHOT_ASOF = '2026-12-25';
+const SNAPSHOT_URL = '/assets/snapshot-latest.json.gz?v=2026-12-25T1031';
+
+const INVALID_COUNTRY_CODES = new Set(['XX', 'ZZ', 'UN', 'NA', 'N/']);
+
+export function getVictimEnrichKey(group: string, title: string, date: string): string {
+  return `${(group || '').toLowerCase().trim()}|${(title || '').toLowerCase().trim()}|${(date || '').slice(0, 10)}`;
+}
+
+export function isMaskedString(val: string | null | undefined): boolean {
+  const s = String(val || '').trim();
+  if (!s) return false;
+  if (/\*{2,}|█{1,}|#{3,}|\?{2,}|•{2,}/.test(s)) return true;
+  const starCount = (s.match(/\*/g) || []).length;
+  return starCount >= 2;
+}
+
+export function isMissingCountry(val: string | null | undefined): boolean {
+  const c = String(val || '').trim().toUpperCase();
+  if (!c) return true;
+  if (/^(UNKNOWN|OTHER|OTHERS|NOT FOUND|N\/A|NA|NONE|-|\?|UNCLASSIFIED)$/i.test(c)) return true;
+  if (!/^[A-Z]{2}$/.test(c)) return true;
+  if (INVALID_COUNTRY_CODES.has(c)) return true;
+  return false;
+}
+
+export function isMissingSector(val: string | null | undefined): boolean {
+  const s = String(val || '').trim();
+  if (!s) return true;
+  if (/^(UNKNOWN|UNCLASSIFIED|OTHER|OTHERS|NOT FOUND|N\/A|NA|NONE|-|\?)$/i.test(s)) return true;
+  return false;
+}
+
+export function isMissingWebsite(val: string | null | undefined): boolean {
+  const w = String(val || '').trim();
+  if (!w) return true;
+  if (/^(UNKNOWN|OTHER|OTHERS|NOT FOUND|N\/A|NA|NONE|NULL|-|\?)$/i.test(w)) return true;
+  if (isMaskedString(w)) return true;
+  return false;
+}
+
+export function isMaskedOrUselessTitle(val: string | null | undefined): boolean {
+  const t = String(val || '').trim();
+  if (!t) return true;
+  if (isMaskedString(t)) return true;
+  if (/^(company\s*#?\s*\d+|victim\s*#?\s*\d+|client\s*#?\s*\d+|target\s*#?\s*\d+|org\s*#?\s*\d+|entity\s*#?\s*\d+)$/i.test(t)) return true;
+  if (/^((redacted|unknown|unnamed|hidden|private|confidential|anonymous|n\/a|na|none|tbd|untitled victim|secret|undisclosed|masked)[\s\-_]*)+$/i.test(t)) return true;
+  const alnum = t.replace(/[^a-zA-Z0-9]/g, '');
+  return alnum.length < 2;
+}
+
+export function isUsefulDescription(val: string | null | undefined): boolean {
+  let d = String(val || '').trim();
+  if (!d) return false;
+  d = d
+    .replace(/█+/g, ' ')
+    .replace(/status:\s*(pending|upcoming|resolved|published|countdown)[^|\n]*/gi, ' ')
+    .replace(/(deadline|publication|published|data destroyed|all t\d+ through t\d+[^.\n]*)/gi, ' ')
+    .replace(/revenue:\s*\$?\s*[\d.,kmb+\s]*/gi, ' ')
+    .replace(/\b\d[\d.,]*\s*(files?|gb|tb|mb|pb|kb)\b/gi, ' ')
+    .replace(/[\|\-•·:.,;()\[\]]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const letters = d.replace(/[^a-zA-Z]/g, '');
+  return letters.length >= 12 && d.length >= 15;
+}
+
+export function getMissingFields(v: Pick<VictimRecord, 'country' | 'sector' | 'website'>): EnrichableField[] {
+  const missing: EnrichableField[] = [];
+  if (isMissingCountry(v.country)) missing.push('country');
+  if (isMissingSector(v.sector)) missing.push('sector');
+  if (isMissingWebsite(v.website)) missing.push('website');
+  return missing;
+}
+
+export function isUnidentifiableVictim(
+  v: Pick<VictimRecord, 'title' | 'website' | 'desc'>
+): boolean {
+  return (
+    isMaskedOrUselessTitle(v.title) &&
+    isMissingWebsite(v.website) &&
+    !isUsefulDescription(v.desc)
+  );
+}
+
+export function isEnrichableVictim(
+  v: Pick<VictimRecord, 'title' | 'country' | 'sector' | 'website' | 'desc'>
+): boolean {
+  return getMissingFields(v).length > 0 && !isUnidentifiableVictim(v);
+}
 
 function openCacheDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open(IDB_NAME, 1);
+    const req = indexedDB.open(IDB_NAME, IDB_VERSION);
     req.onupgradeneeded = () => {
       const db = req.result;
       if (!db.objectStoreNames.contains(IDB_STORE)) {
         db.createObjectStore(IDB_STORE);
+      }
+      if (!db.objectStoreNames.contains(IDB_ENRICH_STORE)) {
+        db.createObjectStore(IDB_ENRICH_STORE, { keyPath: 'key' });
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -597,6 +715,7 @@ async function setCachedSnapshot(raw: any): Promise<void> {
     await new Promise<void>((resolve) => {
       const tx = db.transaction(IDB_STORE, 'readwrite');
       const store = tx.objectStore(IDB_STORE);
+      store.clear();
       store.put(raw, IDB_KEY);
       tx.oncomplete = () => resolve();
       tx.onerror = () => resolve();
@@ -604,6 +723,26 @@ async function setCachedSnapshot(raw: any): Promise<void> {
   } catch {
     // Ignore IndexedDB quota/private browsing errors
   }
+}
+
+async function loadStoredEnrichments(): Promise<Map<string, VictimEnrichment>> {
+  const map = new Map<string, VictimEnrichment>();
+  try {
+    const db = await openCacheDB();
+    const list: VictimEnrichment[] = await new Promise((resolve) => {
+      const tx = db.transaction(IDB_ENRICH_STORE, 'readonly');
+      const store = tx.objectStore(IDB_ENRICH_STORE);
+      const req = store.getAll();
+      req.onsuccess = () => resolve((req.result as VictimEnrichment[]) || []);
+      req.onerror = () => resolve([]);
+    });
+    for (const item of list) {
+      if (item && item.key) map.set(item.key, item);
+    }
+  } catch {
+    // Ignore IndexedDB errors
+  }
+  return map;
 }
 
 async function decodeSnapshotB64(b64: string): Promise<any> {
@@ -617,16 +756,19 @@ async function decodeSnapshotB64(b64: string): Promise<any> {
 }
 
 async function decodeGzipResponse(res: Response): Promise<any> {
-  if (!res.body) {
-    const buf = await res.arrayBuffer();
+  const buf = await res.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  // Some dev/static servers send Content-Encoding: gzip for .gz files, so the
+  // browser automatically decompresses the body before JS receives it.
+  // Sniff the gzip magic bytes (1f 8b) so we never double-decompress.
+  const isGzip = bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
+  if (isGzip) {
     const ds = new DecompressionStream('gzip');
-    const stream = new Blob([buf]).stream().pipeThrough(ds);
+    const stream = new Blob([bytes]).stream().pipeThrough(ds);
     const text = await new Response(stream).text();
     return JSON.parse(text);
   }
-  const ds = new DecompressionStream('gzip');
-  const stream = res.body.pipeThrough(ds);
-  const text = await new Response(stream).text();
+  const text = new TextDecoder('utf-8').decode(bytes);
   return JSON.parse(text);
 }
 
@@ -646,7 +788,7 @@ async function fetchAndExtractRawSnapshot(): Promise<any> {
   }
 
   try {
-    const gzRes = await fetch('/assets/snapshot-latest.json.gz');
+    const gzRes = await fetch(SNAPSHOT_URL, { cache: 'no-store' });
     if (gzRes.ok) {
       const raw = await decodeGzipResponse(gzRes);
       if (raw && raw.v && raw.groups) {
@@ -654,8 +796,8 @@ async function fetchAndExtractRawSnapshot(): Promise<any> {
         return raw;
       }
     }
-  } catch {
-    // Fall back to embedded HTML snapshot
+  } catch (err) {
+    console.warn('Could not load snapshot-latest.json.gz:', err);
   }
 
   const res = await fetch('/assets/aistudio/concept-explorer_78ddb5f4.html');
@@ -673,6 +815,7 @@ async function fetchAndExtractRawSnapshot(): Promise<any> {
 }
 
 let cachedRawSnapshot: any | null = null;
+let cachedEnrichments: Map<string, VictimEnrichment> = new Map();
 let cachedUnifiedData: UnifiedData | null = null;
 let pendingPromise: Promise<UnifiedData> | null = null;
 
@@ -681,9 +824,13 @@ export async function loadUnifiedData(): Promise<UnifiedData> {
   if (pendingPromise) return pendingPromise;
 
   pendingPromise = (async () => {
-    const s = await fetchAndExtractRawSnapshot();
+    const [s, storedEnrich] = await Promise.all([
+      fetchAndExtractRawSnapshot(),
+      loadStoredEnrichments()
+    ]);
     cachedRawSnapshot = s;
-    const unified = buildUnifiedData(s);
+    cachedEnrichments = storedEnrich;
+    const unified = buildUnifiedData(s, cachedEnrichments);
     cachedUnifiedData = unified;
     return unified;
   })();
@@ -693,17 +840,70 @@ export async function loadUnifiedData(): Promise<UnifiedData> {
 
 export async function refreshLiveData(): Promise<UnifiedData> {
   const baseRaw = cachedRawSnapshot || (await fetchAndExtractRawSnapshot());
-  const [vRes, gRes] = await Promise.all([
+  const [vRes, gRes, bRes] = await Promise.all([
     fetch('https://data.ransomware.live/victims.json'),
-    fetch('https://data.ransomware.live/groups.json')
+    fetch('https://data.ransomware.live/groups.json'),
+    fetch('/api/sync-breaches').catch(() => null)
   ]);
   if (!vRes.ok || !gRes.ok) {
     throw new Error(`Live feed request failed (${vRes.status}/${gRes.status})`);
   }
   const [vLive, gLive] = await Promise.all([vRes.json(), gRes.json()]);
 
-  const oldDb: any[] = baseRaw.db || [];
-  const oldDbTypes: string[] = baseRaw.dbTypes || [];
+  const oldDb: any[] = (baseRaw.db || []).map((row: any) => [...row]);
+  const oldDbTypes: string[] = [...(baseRaw.dbTypes || [])];
+
+  // Merge latest public data breaches from /api/sync-breaches if available
+  if (bRes && bRes.ok) {
+    try {
+      const bBody = await bRes.json();
+      const incomingBreaches: any[] = Array.isArray(bBody?.breaches) ? bBody.breaches : [];
+      const typeIdx = new Map<string, number>(
+        oldDbTypes.map((t, idx) => [String(t).toLowerCase(), idx])
+      );
+      const getTypeIdx = (name: string) => {
+        const k = String(name || '').trim().toLowerCase();
+        if (!k) return -1;
+        if (!typeIdx.has(k)) {
+          typeIdx.set(k, oldDbTypes.length);
+          oldDbTypes.push(String(name).trim());
+        }
+        return typeIdx.get(k)!;
+      };
+      const bNorm = (s: string) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const existingByKey = new Map<string, number>();
+      oldDb.forEach((row, idx) => {
+        const k1 = bNorm(row[0]);
+        const k2 = bNorm(row[1]);
+        if (k1) existingByKey.set(k1, idx);
+        if (k2) existingByKey.set(k2, idx);
+      });
+      for (const h of incomingBreaches) {
+        const name = String(h?.name || '').trim();
+        const slug = String(h?.slug || '').trim();
+        const rows = Number(h?.rows) || 0;
+        const date = String(h?.date || '').slice(0, 10);
+        const verified = h?.verified ? 1 : 0;
+        const types = Array.isArray(h?.dataClasses)
+          ? h.dataClasses.map(getTypeIdx).filter((i: number) => i >= 0)
+          : [];
+        const matchIdx = existingByKey.get(bNorm(slug)) ?? existingByKey.get(bNorm(name));
+        if (matchIdx != null) {
+          const prev = oldDb[matchIdx];
+          prev[2] = Math.max(prev[2] || 0, rows);
+          if (date && !prev[3]) prev[3] = date;
+          if (verified) prev[5] = 1;
+        } else if (name) {
+          oldDb.push([name, slug, rows, date, '', verified, types]);
+          const ni = oldDb.length - 1;
+          if (bNorm(name)) existingByKey.set(bNorm(name), ni);
+          if (bNorm(slug)) existingByKey.set(bNorm(slug), ni);
+        }
+      }
+    } catch {
+      // Keep existing breach corpus if breach merge fails
+    }
+  }
 
   const norm = (str: string) =>
     (str || '')
@@ -845,8 +1045,10 @@ export async function refreshLiveData(): Promise<UnifiedData> {
     return [name, total, firstSeen, desc, meta, profile, locs];
   });
 
+  const nowIso = new Date().toISOString().slice(0, 19) + 'Z';
   const newRaw = {
-    asOf: new Date().toISOString().slice(0, 19) + 'Z',
+    asOf: nowIso,
+    dbAsOf: bRes && bRes.ok ? nowIso : baseRaw.dbAsOf || nowIso,
     sectors,
     countries,
     gnames,
@@ -859,12 +1061,15 @@ export async function refreshLiveData(): Promise<UnifiedData> {
 
   cachedRawSnapshot = newRaw;
   void setCachedSnapshot(newRaw);
-  const unified = buildUnifiedData(newRaw);
+  const unified = buildUnifiedData(newRaw, cachedEnrichments);
   cachedUnifiedData = unified;
   return unified;
 }
 
-function buildUnifiedData(s: any): UnifiedData {
+function buildUnifiedData(
+  s: any,
+  enrichments: Map<string, VictimEnrichment> = cachedEnrichments
+): UnifiedData {
     const { hosts, dbTypes, gnames, countries, sectors } = s;
 
     const breaches: BreachRecord[] = s.db.map((r: any, i: number) => ({
@@ -900,13 +1105,38 @@ function buildUnifiedData(s: any): UnifiedData {
       const vBreaches = (r[9] || []).map((bi: number) => breaches[bi]).filter(Boolean);
       const title = r[0] || 'Untitled victim';
       const group = gnames[r[1]] || 'unknown';
-      const country = countries[r[3]] || '';
-      const sector = sectors[r[4]] || 'Unclassified';
-      const website = r[7] || '';
+      const rawCountry = countries[r[3]] || '';
+      const rawSector = sectors[r[4]] || 'Unclassified';
+      const rawWebsite = r[7] || '';
       const desc = r[8] || '';
+
+      const enrichKey = getVictimEnrichKey(group, title, date);
+      const rawEnr = enrichments.get(enrichKey);
+      let country = rawCountry;
+      let sector = rawSector;
+      let website = rawWebsite;
+      let enrichment: VictimEnrichment | undefined = rawEnr;
+
+      if (rawEnr && rawEnr.status === 'enriched') {
+        const filledFields: EnrichableField[] = [];
+        if (isMissingCountry(rawCountry) && rawEnr.country && !isMissingCountry(rawEnr.country)) {
+          country = rawEnr.country;
+          filledFields.push('country');
+        }
+        if (isMissingSector(rawSector) && rawEnr.sector && !isMissingSector(rawEnr.sector)) {
+          sector = rawEnr.sector;
+          filledFields.push('sector');
+        }
+        if (isMissingWebsite(rawWebsite) && rawEnr.website && !isMissingWebsite(rawEnr.website)) {
+          website = rawEnr.website;
+          filledFields.push('website');
+        }
+        enrichment = { ...rawEnr, filledFields };
+      }
 
       const v: VictimRecord = {
         id: i,
+        enrichKey,
         title,
         group,
         date,
@@ -922,6 +1152,7 @@ function buildUnifiedData(s: any): UnifiedData {
         dn,
         mi,
         breaches: vBreaches,
+        enrichment,
         // Field-Guide aliases
         t: title,
         g: group,
@@ -1377,7 +1608,8 @@ function buildUnifiedData(s: any): UnifiedData {
       GS,
       CLAN,
       HUE,
-      FAM
+      FAM,
+      enrichments: new Map(enrichments)
     };
 
     return unified;

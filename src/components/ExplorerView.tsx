@@ -14,6 +14,7 @@ import {
   squarify,
   esc
 } from '../services/rwData';
+import { RansomGroupBadge, CountryFlagBadge } from './IntelBadges';
 import {
   Card,
   CardHeader,
@@ -62,7 +63,10 @@ import {
   ShieldAlert,
   ExternalLink,
   Copy,
-  Check
+  Check,
+  LayoutGrid,
+  Table2,
+  Skull
 } from 'lucide-react';
 
 export type ExplorerTab = 'explore' | 'compare' | 'groups' | 'victims' | 'breaches';
@@ -307,7 +311,7 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
   // Breaches directory state
   const [bVerified, setBVerified] = useState<'all' | 'yes' | 'no'>('all');
   const [bYear, setBYear] = useState<string | null>(null);
-  const [bSort, setBSort] = useState<'rows' | 'victims' | 'date' | 'name'>('rows');
+  const [bSort, setBSort] = useState<'rows' | 'victims' | 'date' | 'name'>('date');
   const [bQuery, setBQuery] = useState('');
 
   const [copiedUrl, setCopiedUrl] = useState<boolean>(false);
@@ -1749,8 +1753,12 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
                   onValueChange={(val) => setRecentMode(val as 'cards' | 'table')}
                 >
                   <TabsList>
-                    <TabsTrigger value="cards">Cards</TabsTrigger>
-                    <TabsTrigger value="table">Table</TabsTrigger>
+                    <TabsTrigger value="cards" aria-label="Cards view" title="Cards view">
+                      <LayoutGrid className="size-3.5" />
+                    </TabsTrigger>
+                    <TabsTrigger value="table" aria-label="Table view" title="Table view">
+                      <Table2 className="size-3.5" />
+                    </TabsTrigger>
                   </TabsList>
                 </Tabs>
               </CardAction>
@@ -1778,17 +1786,14 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
                           <div className="text-xs text-muted-foreground line-clamp-2">{v.desc}</div>
                         )}
                         <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                          <Badge
-                            variant="default"
-                            className="cursor-pointer"
+                          <RansomGroupBadge
+                            name={v.group}
                             onClick={(e) => {
                               e.stopPropagation();
                               setSheet({ type: 'group', key: v.group, tab: 'overview', vq: '' });
                             }}
-                          >
-                            {v.group}
-                          </Badge>
-                          {v.country && <Badge variant="secondary">{v.country}</Badge>}
+                          />
+                          {v.country && <CountryFlagBadge code={v.country} />}
                           {v.sector && v.sector !== 'Unclassified' && (
                             <Badge variant="outline">{v.sector}</Badge>
                           )}
@@ -1836,11 +1841,11 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
                               )}
                             </TableCell>
                             <TableCell>
-                              <Badge variant="default">{v.group}</Badge>
+                              <RansomGroupBadge name={v.group} />
                             </TableCell>
                             <TableCell>{v.sector || '—'}</TableCell>
                             <TableCell>
-                              {v.country ? `${cname(v.country)} (${v.country})` : '—'}
+                              {v.country ? <CountryFlagBadge code={v.country} /> : '—'}
                             </TableCell>
                             <TableCell className="space-x-1">
                               {v.dataSize && <Badge variant="secondary">{v.dataSize}</Badge>}
@@ -2330,8 +2335,12 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
               </Tabs>
               <Tabs value={gLayout} onValueChange={(v) => setGLayout(v as 'cards' | 'table')}>
                 <TabsList>
-                  <TabsTrigger value="cards">Cards</TabsTrigger>
-                  <TabsTrigger value="table">Table</TabsTrigger>
+                  <TabsTrigger value="cards" aria-label="Cards view" title="Cards view">
+                    <LayoutGrid className="size-3.5" />
+                  </TabsTrigger>
+                  <TabsTrigger value="table" aria-label="Table view" title="Table view">
+                    <Table2 className="size-3.5" />
+                  </TabsTrigger>
                 </TabsList>
               </Tabs>
             </div>
@@ -2599,8 +2608,12 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
               </Tabs>
               <Tabs value={vLayout} onValueChange={(v) => setVLayout(v as 'cards' | 'table')}>
                 <TabsList>
-                  <TabsTrigger value="cards">Cards</TabsTrigger>
-                  <TabsTrigger value="table">Table</TabsTrigger>
+                  <TabsTrigger value="cards" aria-label="Cards view" title="Cards view">
+                    <LayoutGrid className="size-3.5" />
+                  </TabsTrigger>
+                  <TabsTrigger value="table" aria-label="Table view" title="Table view">
+                    <Table2 className="size-3.5" />
+                  </TabsTrigger>
                 </TabsList>
               </Tabs>
             </div>
@@ -2739,17 +2752,14 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
                           </p>
                         )}
                         <div className="flex flex-wrap gap-1 mt-auto pt-1">
-                          <Badge
-                            variant="default"
-                            className="cursor-pointer"
+                          <RansomGroupBadge
+                            name={v.group}
                             onClick={(ev) => {
                               ev.stopPropagation();
                               setSheet({ type: 'group', key: v.group, tab: 'overview', vq: '' });
                             }}
-                          >
-                            {v.group}
-                          </Badge>
-                          {v.country && <Badge variant="secondary">{v.country}</Badge>}
+                          />
+                          {v.country && <CountryFlagBadge code={v.country} />}
                           {v.sector && v.sector !== 'Not Found' && (
                             <Badge variant="outline">{v.sector}</Badge>
                           )}
@@ -2799,20 +2809,17 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
                                 )}
                               </TableCell>
                               <TableCell>
-                                <Badge
-                                  variant="default"
-                                  className="cursor-pointer"
+                                <RansomGroupBadge
+                                  name={v.group}
                                   onClick={(ev) => {
                                     ev.stopPropagation();
                                     setSheet({ type: 'group', key: v.group, tab: 'overview', vq: '' });
                                   }}
-                                >
-                                  {v.group}
-                                </Badge>
+                                />
                               </TableCell>
                               <TableCell>{v.sector || '—'}</TableCell>
                               <TableCell>
-                                {v.country ? `${cname(v.country)} (${v.country})` : '—'}
+                                {v.country ? <CountryFlagBadge code={v.country} /> : '—'}
                               </TableCell>
                               <TableCell>
                                 {v.dataSize ? (
@@ -2848,7 +2855,7 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
         <div className="dir-bar">
           <div>
             <div className="tile-eyebrow">HaveIBeenPwned Cross-Reference</div>
-            <h1 className="tile-title text-xl">976 Public Data Breaches</h1>
+            <h1 className="tile-title text-xl">{fmt(data.breaches.length)} Public Data Breaches</h1>
           </div>
           <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
             <div className="relative w-full sm:w-60">
@@ -3134,12 +3141,8 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
                   <>
                     <div className="flex items-center gap-2 flex-wrap mb-1">
                       <span className="tile-eyebrow">Victim Incident Record</span>
-                      <Badge variant="default">{v.group}</Badge>
-                      {v.country && (
-                        <Badge variant="secondary">
-                          {cname(v.country)} ({v.country})
-                        </Badge>
-                      )}
+                      <RansomGroupBadge name={v.group} />
+                      {v.country && <CountryFlagBadge code={v.country} showName />}
                       {v.sector && <Badge variant="outline">{v.sector}</Badge>}
                     </div>
                     <SheetTitle className="text-xl sm:text-2xl font-bold break-words">{v.title}</SheetTitle>
@@ -3570,7 +3573,7 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
                               <TableCell className="font-semibold">{v.title}</TableCell>
                               <TableCell>{v.sector}</TableCell>
                               <TableCell>
-                                {v.country ? `${cname(v.country)} (${v.country})` : '—'}
+                                {v.country ? <CountryFlagBadge code={v.country} /> : '—'}
                               </TableCell>
                               <TableCell>
                                 {v.dataSize && <Badge variant="secondary">{v.dataSize}</Badge>}
@@ -3691,19 +3694,35 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
                       <p className="text-sm text-muted-foreground leading-relaxed">
                         {v.desc || 'No additional description published on the leak site.'}
                       </p>
-                      <div className="answer-kpis grid-cols-2 sm:grid-cols-4 pt-0 border-t-0">
+
+                      <div className="answer-kpis grid-cols-2 sm:grid-cols-3 pt-0 border-t-0">
                         <div
                           className="akpi cursor-pointer"
                           onClick={() =>
                             setSheet({ type: 'group', key: v.group, tab: 'overview', vq: '' })
                           }
                         >
-                          <div className="v text-primary text-[15px]">{v.group} →</div>
+                          <div className="v text-red-600 dark:text-red-400 text-[15px] inline-flex items-center gap-1.5">
+                            <Skull className="size-4 shrink-0" />
+                            <span>{v.group} →</span>
+                          </div>
                           <div className="k">Ransomware Group</div>
+                        </div>
+                        <div className="akpi">
+                          <div className="v text-[14px]">
+                            {v.country ? <CountryFlagBadge code={v.country} showName /> : '—'}
+                          </div>
+                          <div className="k">Country</div>
                         </div>
                         <div className="akpi">
                           <div className="v text-[15px]">{v.sector || 'Unclassified'}</div>
                           <div className="k">Sector</div>
+                        </div>
+                        <div className="akpi">
+                          <div className="v text-[13.5px] font-mono break-all">
+                            {v.website || '—'}
+                          </div>
+                          <div className="k">Website</div>
                         </div>
                         <div className="akpi">
                           <div className="v text-[15px]">{v.dataSize || '—'}</div>
@@ -3862,10 +3881,12 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
                                   </TableCell>
                                   <TableCell className="font-semibold">{v.title}</TableCell>
                                   <TableCell>
-                                    <Badge variant="default">{v.group}</Badge>
+                                    <RansomGroupBadge name={v.group} />
                                   </TableCell>
                                   <TableCell>{v.sector}</TableCell>
-                                  <TableCell>{v.country}</TableCell>
+                                  <TableCell>
+                                    {v.country ? <CountryFlagBadge code={v.country} /> : '—'}
+                                  </TableCell>
                                 </TableRow>
                               ))}
                             </TableBody>
