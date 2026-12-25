@@ -16,6 +16,15 @@ import {
 } from '../services/rwData';
 import { RansomGroupBadge, CountryFlagBadge } from './IntelBadges';
 import {
+  FilterSortBar,
+  FilterRule,
+  SortRule,
+  FilterFieldDef,
+  SortFieldDef,
+  evaluateFilters,
+  applySorts
+} from './FilterSortBar';
+import {
   Card,
   CardHeader,
   CardTitle,
@@ -295,23 +304,22 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
   const [comparePopQuery, setComparePopQuery] = useState('');
 
   // Groups directory state
-  const [gFilter, setGFilter] = useState<'all' | 'Active' | 'Inactive' | 'Seized'>('all');
-  const [gSort, setGSort] = useState<'total' | '90d' | 'recent' | 'alpha'>('total');
+  const [gFilterRules, setGFilterRules] = useState<FilterRule[]>([]);
+  const [gSortRules, setGSortRules] = useState<SortRule[]>([{ id: 'g-def', field: 'victimCount', dir: 'desc' }]);
   const [gQuery, setGQuery] = useState('');
   const [gLayout, setGLayout] = useState<'cards' | 'table'>('cards');
 
   // Victims directory state
   const [vQuery, setVQuery] = useState('');
-  const [vSector, setVSector] = useState<string>('all');
-  const [vFilter, setVFilter] = useState<'all' | 'breach' | '90d'>('all');
-  const [vSort, setVSort] = useState<'newest' | 'oldest' | 'alpha' | 'group'>('newest');
+  const [vFilterRules, setVFilterRules] = useState<FilterRule[]>([]);
+  const [vSortRules, setVSortRules] = useState<SortRule[]>([{ id: 'v-def', field: 'date', dir: 'desc' }]);
   const [vLayout, setVLayout] = useState<'cards' | 'table'>('cards');
   const [vPage, setVPage] = useState<number>(0);
 
   // Breaches directory state
-  const [bVerified, setBVerified] = useState<'all' | 'yes' | 'no'>('all');
   const [bYear, setBYear] = useState<string | null>(null);
-  const [bSort, setBSort] = useState<'rows' | 'victims' | 'date' | 'name'>('date');
+  const [bFilterRules, setBFilterRules] = useState<FilterRule[]>([]);
+  const [bSortRules, setBSortRules] = useState<SortRule[]>([{ id: 'b-def', field: 'date', dir: 'desc' }]);
   const [bQuery, setBQuery] = useState('');
 
   const [copiedUrl, setCopiedUrl] = useState<boolean>(false);
@@ -2300,78 +2308,78 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
 
       {/* ==================== GROUPS DIRECTORY VIEW ==================== */}
       <section className={`view ${activeTab === 'groups' ? 'active' : ''}`} aria-label="Groups directory">
-        <div className="dir-bar">
-          <div>
-            <div className="tile-eyebrow">Threat Actor Directory</div>
-            <h1 className="tile-title text-xl">{fmt(data.groups.length)} Ransomware Groups</h1>
-          </div>
-          <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
-            <div className="relative w-full sm:w-60">
-              <Search className="size-3.5 text-muted-foreground absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <Input
-                type="search"
-                placeholder="Search group name…"
-                value={gQuery}
-                onChange={(e) => setGQuery(e.target.value)}
-                className="pl-8 h-8 text-xs w-full"
-              />
-            </div>
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full pb-0.5">
-              <Tabs value={gFilter} onValueChange={(v) => setGFilter(v as any)}>
-                <TabsList>
-                  <TabsTrigger value="all">All</TabsTrigger>
-                  <TabsTrigger value="Active">Active</TabsTrigger>
-                  <TabsTrigger value="Inactive">Inactive</TabsTrigger>
-                  <TabsTrigger value="Seized">Seized</TabsTrigger>
-                </TabsList>
-              </Tabs>
-              <Tabs value={gSort} onValueChange={(v) => setGSort(v as any)}>
-                <TabsList>
-                  <TabsTrigger value="total">Most victims</TabsTrigger>
-                  <TabsTrigger value="90d">90d momentum</TabsTrigger>
-                  <TabsTrigger value="recent">Recent</TabsTrigger>
-                  <TabsTrigger value="alpha">A–Z</TabsTrigger>
-                </TabsList>
-              </Tabs>
-              <Tabs value={gLayout} onValueChange={(v) => setGLayout(v as 'cards' | 'table')}>
-                <TabsList>
-                  <TabsTrigger value="cards" aria-label="Cards view" title="Cards view">
-                    <LayoutGrid className="size-3.5" />
-                  </TabsTrigger>
-                  <TabsTrigger value="table" aria-label="Table view" title="Table view">
-                    <Table2 className="size-3.5" />
-                  </TabsTrigger>
-                </TabsList>
-              </Tabs>
-            </div>
-          </div>
+        <div className="mb-3">
+          <div className="tile-eyebrow">Threat Actor Directory</div>
+          <h1 className="tile-title text-xl">{fmt(data.groups.length)} Ransomware Groups</h1>
         </div>
 
         {(() => {
+          const groupDefaultSorts: SortRule[] = [{ id: 'g-def', field: 'victimCount', dir: 'desc' }];
+          const statusOpts = Array.from(new Set(data.groups.map((g) => g.status))).sort().map((s) => ({ value: s, label: s }));
+          const sectorOpts = data.sectors.map((s) => ({ value: s, label: s }));
+          const countryOpts = [...data.counts.country.keys()].sort((a, b) => cname(a).localeCompare(cname(b))).map((c) => ({ value: c, label: cname(c) }));
+
+          const groupFilterFields: FilterFieldDef<GroupRecord>[] = [
+            { key: 'name', label: 'Group Name', type: 'text', getValue: (g) => g.name, placeholder: 'e.g. Akira, Qilin…' },
+            { key: 'status', label: 'Status', type: 'select', getValue: (g) => g.status, options: statusOpts },
+            { key: 'victimCount', label: 'Total Victims', type: 'number', getValue: (g) => g.victimCount },
+            { key: 'last90', label: 'Last 90d Victims', type: 'number', getValue: (g) => g.last90 },
+            { key: 'last30', label: 'Last 30d Victims', type: 'number', getValue: (g) => g.last30 },
+            { key: 'firstSeen', label: 'First Seen', type: 'date', getValue: (g) => g.firstSeen },
+            { key: 'lastSeen', label: 'Last Seen', type: 'date', getValue: (g) => g.lastSeen },
+            { key: 'topCountry', label: 'Top Country', type: 'select', getValue: (g) => g.topCountries?.[0]?.[0] || '', options: countryOpts },
+            { key: 'topSector', label: 'Top Sector', type: 'select', getValue: (g) => g.topSectors?.[0]?.[0] || '', options: sectorOpts },
+            { key: 'sitesUp', label: 'Sites Online', type: 'number', getValue: (g) => g.sitesUp },
+            { key: 'seized', label: 'Seized', type: 'boolean', getValue: (g) => g.seized },
+            { key: 'desc', label: 'Description', type: 'text', getValue: (g) => g.desc }
+          ];
+
+          const groupSortFields: SortFieldDef<GroupRecord>[] = [
+            { key: 'victimCount', label: 'Total Victims', type: 'number', getValue: (g) => g.victimCount, defaultDir: 'desc' },
+            { key: 'last90', label: '90d Momentum', type: 'number', getValue: (g) => g.last90, defaultDir: 'desc' },
+            { key: 'lastSeen', label: 'Last Seen', type: 'date', getValue: (g) => g.lastSeen, defaultDir: 'desc' },
+            { key: 'firstSeen', label: 'First Seen', type: 'date', getValue: (g) => g.firstSeen, defaultDir: 'desc' },
+            { key: 'name', label: 'Group Name', type: 'text', getValue: (g) => g.name, defaultDir: 'asc' },
+            { key: 'status', label: 'Status', type: 'text', getValue: (g) => g.status, defaultDir: 'asc' }
+          ];
+
           const q = gQuery.trim().toLowerCase();
-          const list = data.groups.filter((g) => {
-            if (gFilter !== 'all' && g.status !== gFilter) return false;
-            if (
-              q &&
-              !(
-                g.name.toLowerCase().includes(q) ||
-                (g.desc && g.desc.toLowerCase().includes(q))
-              )
-            ) {
-              return false;
-            }
-            return true;
-          });
-
-          if (gSort === 'total') list.sort((a, b) => b.victimCount - a.victimCount);
-          else if (gSort === '90d') list.sort((a, b) => b.last90 - a.last90 || b.victimCount - a.victimCount);
-          else if (gSort === 'recent') list.sort((a, b) => (b.lastSeen < a.lastSeen ? -1 : 1));
-          else if (gSort === 'alpha') list.sort((a, b) => a.name.localeCompare(b.name));
-
+          const searched = q
+            ? data.groups.filter((g) => g.name.toLowerCase().includes(q) || (g.desc && g.desc.toLowerCase().includes(q)))
+            : data.groups;
+          const list = applySorts(evaluateFilters(searched, gFilterRules, groupFilterFields), gSortRules, groupSortFields);
           const activeCnt = list.filter((g) => g.status === 'Active').length;
 
           return (
             <>
+              <div className="mb-3">
+                <FilterSortBar
+                  fields={groupFilterFields}
+                  sortFields={groupSortFields}
+                  filters={gFilterRules}
+                  onChangeFilters={setGFilterRules}
+                  sorts={gSortRules}
+                  onChangeSorts={setGSortRules}
+                  defaultSorts={groupDefaultSorts}
+                  searchValue={gQuery}
+                  onChangeSearch={setGQuery}
+                  searchPlaceholder="Search group name…"
+                  totalCount={data.groups.length}
+                  filteredCount={list.length}
+                  rightSlot={
+                    <Tabs value={gLayout} onValueChange={(v) => setGLayout(v as 'cards' | 'table')}>
+                      <TabsList className="h-8">
+                        <TabsTrigger value="cards" aria-label="Cards view" title="Cards view" className="px-2">
+                          <LayoutGrid className="size-3.5" />
+                        </TabsTrigger>
+                        <TabsTrigger value="table" aria-label="Table view" title="Table view" className="px-2">
+                          <Table2 className="size-3.5" />
+                        </TabsTrigger>
+                      </TabsList>
+                    </Tabs>
+                  }
+                />
+              </div>
               <div className="mb-3 text-xs text-muted-foreground">
                 Showing <strong>{fmt(list.length)}</strong> of {fmt(data.groups.length)} groups ({fmt(activeCnt)} active in last 90d or with online leak site). Click any {gLayout === 'cards' ? 'card' : 'row'} for full dossier.
               </div>
@@ -2559,127 +2567,53 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
 
       {/* ==================== VICTIMS DIRECTORY VIEW ==================== */}
       <section className={`view ${activeTab === 'victims' ? 'active' : ''}`} aria-label="Victims directory">
-        <div className="dir-bar">
-          <div>
-            <div className="tile-eyebrow">Victim Incident Directory</div>
-            <h1 className="tile-title text-xl">{fmt(data.victims.length)} Reported Ransomware Victims</h1>
-          </div>
-          <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
-            <div className="relative w-full sm:w-64">
-              <Search className="size-3.5 text-muted-foreground absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <Input
-                type="search"
-                placeholder="Search victim, domain, group, country…"
-                value={vQuery}
-                onChange={(e) => {
-                  setVQuery(e.target.value);
-                  setVPage(0);
-                }}
-                className="pl-8 h-8 text-xs w-full"
-              />
-            </div>
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full pb-0.5">
-              <Tabs
-                value={vFilter}
-                onValueChange={(v) => {
-                  setVFilter(v as any);
-                  setVPage(0);
-                }}
-              >
-                <TabsList>
-                  <TabsTrigger value="all">All</TabsTrigger>
-                  <TabsTrigger value="90d">Last 90d</TabsTrigger>
-                  <TabsTrigger value="breach">With Breach</TabsTrigger>
-                </TabsList>
-              </Tabs>
-              <Tabs
-                value={vSort}
-                onValueChange={(v) => {
-                  setVSort(v as any);
-                  setVPage(0);
-                }}
-              >
-                <TabsList>
-                  <TabsTrigger value="newest">Newest</TabsTrigger>
-                  <TabsTrigger value="oldest">Oldest</TabsTrigger>
-                  <TabsTrigger value="alpha">A–Z</TabsTrigger>
-                  <TabsTrigger value="group">Group</TabsTrigger>
-                </TabsList>
-              </Tabs>
-              <Tabs value={vLayout} onValueChange={(v) => setVLayout(v as 'cards' | 'table')}>
-                <TabsList>
-                  <TabsTrigger value="cards" aria-label="Cards view" title="Cards view">
-                    <LayoutGrid className="size-3.5" />
-                  </TabsTrigger>
-                  <TabsTrigger value="table" aria-label="Table view" title="Table view">
-                    <Table2 className="size-3.5" />
-                  </TabsTrigger>
-                </TabsList>
-              </Tabs>
-            </div>
-          </div>
-        </div>
-
-        {/* Sector quick chips */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap mb-4 pb-1 sm:pb-0">
-          <Button
-            variant={vSector === 'all' ? 'default' : 'outline'}
-            size="xs"
-            className="shrink-0"
-            onClick={() => {
-              setVSector('all');
-              setVPage(0);
-            }}
-          >
-            All sectors
-          </Button>
-          {data.sectors.slice(0, 9).map((sec) => {
-            const cnt = data.counts.sector.get(sec) || 0;
-            return (
-              <Button
-                key={sec}
-                variant={vSector === sec ? 'default' : 'outline'}
-                size="xs"
-                className="shrink-0"
-                onClick={() => {
-                  setVSector(vSector === sec ? 'all' : sec);
-                  setVPage(0);
-                }}
-              >
-                {sec} ({fmt(cnt)})
-              </Button>
-            );
-          })}
+        <div className="mb-3">
+          <div className="tile-eyebrow">Victim Incident Directory</div>
+          <h1 className="tile-title text-xl">{fmt(data.victims.length)} Reported Ransomware Victims</h1>
         </div>
 
         {(() => {
+          const victimDefaultSorts: SortRule[] = [{ id: 'v-def', field: 'date', dir: 'desc' }];
+          const groupNames = data.groups.map((g) => g.name).sort();
+          const sectorOpts = data.sectors.map((s) => ({ value: s, label: s }));
+          const countryOpts = [...data.counts.country.keys()].sort((a, b) => cname(a).localeCompare(cname(b))).map((c) => ({ value: c, label: cname(c) }));
+
+          const victimFilterFields: FilterFieldDef<VictimRecord>[] = [
+            { key: 'title', label: 'Victim Name', type: 'text', getValue: (v) => v.title, placeholder: 'Organization name…' },
+            { key: 'group', label: 'Group', type: 'text', getValue: (v) => v.group, suggestions: groupNames, placeholder: 'e.g. qilin, akira…' },
+            { key: 'date', label: 'Date', type: 'date', getValue: (v) => v.date },
+            { key: 'country', label: 'Country', type: 'select', getValue: (v) => v.country, options: countryOpts },
+            { key: 'sector', label: 'Sector', type: 'select', getValue: (v) => v.sector, options: sectorOpts },
+            { key: 'website', label: 'Website / Domain', type: 'text', getValue: (v) => v.website, placeholder: 'e.g. company.com' },
+            { key: 'hasBreach', label: 'Has Breach Match', type: 'boolean', getValue: (v) => v.breaches.length > 0 },
+            { key: 'breachNames', label: 'Matched Breach', type: 'multi', getValue: (v) => v.breaches.map((b) => b.name) },
+            { key: 'dataSize', label: 'Data Size', type: 'text', getValue: (v) => v.dataSize },
+            { key: 'ransom', label: 'Ransom Demand', type: 'text', getValue: (v) => v.ransom },
+            { key: 'desc', label: 'Description', type: 'text', getValue: (v) => v.desc }
+          ];
+
+          const victimSortFields: SortFieldDef<VictimRecord>[] = [
+            { key: 'date', label: 'Date', type: 'number', getValue: (v) => v.dn, defaultDir: 'desc' },
+            { key: 'title', label: 'Victim Name', type: 'text', getValue: (v) => v.title, defaultDir: 'asc' },
+            { key: 'group', label: 'Group', type: 'text', getValue: (v) => v.group, defaultDir: 'asc' },
+            { key: 'country', label: 'Country', type: 'text', getValue: (v) => (v.country ? cname(v.country) : ''), defaultDir: 'asc' },
+            { key: 'sector', label: 'Sector', type: 'text', getValue: (v) => v.sector, defaultDir: 'asc' },
+            { key: 'breachCount', label: 'Breach Matches', type: 'number', getValue: (v) => v.breaches.length, defaultDir: 'desc' }
+          ];
+
           const q = vQuery.trim().toLowerCase();
-          const minDn90 = data.maxDn - 90;
-          const list = data.victims.filter((v) => {
-            if (vFilter === '90d' && v.dn < minDn90) return false;
-            if (vFilter === 'breach' && !v.breaches.length) return false;
-            if (vSector !== 'all' && v.sector !== vSector) return false;
-            if (
-              q &&
-              !(
-                v.title.toLowerCase().includes(q) ||
-                v.group.toLowerCase().includes(q) ||
-                (v.website && v.website.toLowerCase().includes(q)) ||
-                (v.country && v.country.toLowerCase().includes(q)) ||
-                (v.sector && v.sector.toLowerCase().includes(q))
+          const searched = q
+            ? data.victims.filter(
+                (v) =>
+                  v.title.toLowerCase().includes(q) ||
+                  v.group.toLowerCase().includes(q) ||
+                  (v.website && v.website.toLowerCase().includes(q)) ||
+                  (v.country && (v.country.toLowerCase().includes(q) || cname(v.country).toLowerCase().includes(q))) ||
+                  (v.sector && v.sector.toLowerCase().includes(q))
               )
-            ) {
-              return false;
-            }
-            return true;
-          });
+            : data.victims;
 
-          const sorted = [...list];
-          if (vSort === 'newest') sorted.sort((a, b) => b.dn - a.dn);
-          else if (vSort === 'oldest') sorted.sort((a, b) => a.dn - b.dn);
-          else if (vSort === 'alpha') sorted.sort((a, b) => a.title.localeCompare(b.title));
-          else if (vSort === 'group') sorted.sort((a, b) => a.group.localeCompare(b.group) || b.dn - a.dn);
-
+          const sorted = applySorts(evaluateFilters(searched, vFilterRules, victimFilterFields), vSortRules, victimSortFields);
           const perPage = vLayout === 'cards' ? 48 : 80;
           const maxPage = Math.max(0, Math.ceil(sorted.length / perPage) - 1);
           const safePage = Math.min(vPage, maxPage);
@@ -2687,6 +2621,43 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
 
           return (
             <>
+              <div className="mb-3">
+                <FilterSortBar
+                  fields={victimFilterFields}
+                  sortFields={victimSortFields}
+                  filters={vFilterRules}
+                  onChangeFilters={(next) => {
+                    setVFilterRules(next);
+                    setVPage(0);
+                  }}
+                  sorts={vSortRules}
+                  onChangeSorts={(next) => {
+                    setVSortRules(next);
+                    setVPage(0);
+                  }}
+                  defaultSorts={victimDefaultSorts}
+                  searchValue={vQuery}
+                  onChangeSearch={(val) => {
+                    setVQuery(val);
+                    setVPage(0);
+                  }}
+                  searchPlaceholder="Search victim, domain, group, country…"
+                  totalCount={data.victims.length}
+                  filteredCount={sorted.length}
+                  rightSlot={
+                    <Tabs value={vLayout} onValueChange={(v) => setVLayout(v as 'cards' | 'table')}>
+                      <TabsList className="h-8">
+                        <TabsTrigger value="cards" aria-label="Cards view" title="Cards view" className="px-2">
+                          <LayoutGrid className="size-3.5" />
+                        </TabsTrigger>
+                        <TabsTrigger value="table" aria-label="Table view" title="Table view" className="px-2">
+                          <Table2 className="size-3.5" />
+                        </TabsTrigger>
+                      </TabsList>
+                    </Tabs>
+                  }
+                />
+              </div>
               <div className="flex items-center justify-between gap-2 flex-wrap mb-3 text-xs text-muted-foreground">
                 <div>
                   Showing{' '}
@@ -2852,40 +2823,9 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
 
       {/* ==================== BREACHES VIEW ==================== */}
       <section className={`view ${activeTab === 'breaches' ? 'active' : ''}`} aria-label="Data breaches">
-        <div className="dir-bar">
-          <div>
-            <div className="tile-eyebrow">HaveIBeenPwned Cross-Reference</div>
-            <h1 className="tile-title text-xl">{fmt(data.breaches.length)} Public Data Breaches</h1>
-          </div>
-          <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
-            <div className="relative w-full sm:w-60">
-              <Search className="size-3.5 text-muted-foreground absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <Input
-                type="search"
-                placeholder="Search breach or actor…"
-                value={bQuery}
-                onChange={(e) => setBQuery(e.target.value)}
-                className="pl-8 h-8 text-xs w-full"
-              />
-            </div>
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full pb-0.5">
-              <Tabs value={bVerified} onValueChange={(v) => setBVerified(v as any)}>
-                <TabsList>
-                  <TabsTrigger value="all">All</TabsTrigger>
-                  <TabsTrigger value="yes">Verified</TabsTrigger>
-                  <TabsTrigger value="no">Unverified</TabsTrigger>
-                </TabsList>
-              </Tabs>
-              <Tabs value={bSort} onValueChange={(v) => setBSort(v as any)}>
-                <TabsList>
-                  <TabsTrigger value="rows">Largest (rows)</TabsTrigger>
-                  <TabsTrigger value="victims">Most linked</TabsTrigger>
-                  <TabsTrigger value="date">Newest</TabsTrigger>
-                  <TabsTrigger value="name">A–Z</TabsTrigger>
-                </TabsList>
-              </Tabs>
-            </div>
-          </div>
+        <div className="mb-3">
+          <div className="tile-eyebrow">HaveIBeenPwned Cross-Reference</div>
+          <h1 className="tile-title text-xl">{fmt(data.breaches.length)} Public Data Breaches</h1>
         </div>
 
         <div className="bento mb-4">
@@ -3003,10 +2943,28 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
         <Card>
           <CardContent>
             {(() => {
+              const breachDefaultSorts: SortRule[] = [{ id: 'b-def', field: 'date', dir: 'desc' }];
+              const dataClassSuggestions = Array.from(new Set(data.breaches.flatMap((b) => b.types || []))).sort();
+              const breachFilterFields: FilterFieldDef<BreachRecord>[] = [
+                { key: 'name', label: 'Breach Name', type: 'text', getValue: (b) => b.name, placeholder: 'e.g. Yazio, Adobe…' },
+                { key: 'date', label: 'Breach Date', type: 'date', getValue: (b) => b.date },
+                { key: 'rows', label: 'Records Exposed', type: 'number', getValue: (b) => b.rows || 0 },
+                { key: 'actor', label: 'Attributed Actor', type: 'text', getValue: (b) => b.actor, placeholder: 'e.g. ShinyHunters…' },
+                { key: 'verified', label: 'Verified', type: 'boolean', getValue: (b) => b.verified },
+                { key: 'types', label: 'Data Classes', type: 'multi', getValue: (b) => b.types || [], suggestions: dataClassSuggestions },
+                { key: 'linkedCount', label: 'Linked Victims', type: 'number', getValue: (b) => b.victims.length },
+                { key: 'linkedVictims', label: 'Victim Names', type: 'multi', getValue: (b) => b.victims.map((v) => v.title) }
+              ];
+              const breachSortFields: SortFieldDef<BreachRecord>[] = [
+                { key: 'date', label: 'Breach Date', type: 'date', getValue: (b) => b.date, defaultDir: 'desc' },
+                { key: 'rows', label: 'Records Exposed', type: 'number', getValue: (b) => b.rows || 0, defaultDir: 'desc' },
+                { key: 'victims', label: 'Linked Victims', type: 'number', getValue: (b) => b.victims.length, defaultDir: 'desc' },
+                { key: 'name', label: 'Breach Name', type: 'text', getValue: (b) => b.name, defaultDir: 'asc' },
+                { key: 'verified', label: 'Verified', type: 'boolean', getValue: (b) => b.verified, defaultDir: 'desc' }
+              ];
+
               const q = bQuery.trim().toLowerCase();
-              const list = data.breaches.filter((b) => {
-                if (bVerified === 'yes' && !b.verified) return false;
-                if (bVerified === 'no' && b.verified) return false;
+              const searched = data.breaches.filter((b) => {
                 if (bYear && (!b.date || !b.date.startsWith(bYear))) return false;
                 if (
                   q &&
@@ -3020,15 +2978,32 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
                 }
                 return true;
               });
-
-              if (bSort === 'rows') list.sort((a, b) => (b.rows || 0) - (a.rows || 0));
-              else if (bSort === 'victims')
-                list.sort((a, b) => b.victims.length - a.victims.length || (b.rows || 0) - (a.rows || 0));
-              else if (bSort === 'date') list.sort((a, b) => (b.date < a.date ? -1 : 1));
-              else if (bSort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+              const list = applySorts(evaluateFilters(searched, bFilterRules, breachFilterFields), bSortRules, breachSortFields);
 
               return (
-                <div className="rounded-lg border">
+                <div className="space-y-3">
+                  <FilterSortBar
+                    fields={breachFilterFields}
+                    sortFields={breachSortFields}
+                    filters={bFilterRules}
+                    onChangeFilters={setBFilterRules}
+                    sorts={bSortRules}
+                    onChangeSorts={setBSortRules}
+                    defaultSorts={breachDefaultSorts}
+                    searchValue={bQuery}
+                    onChangeSearch={setBQuery}
+                    searchPlaceholder="Search breach or actor…"
+                    totalCount={data.breaches.length}
+                    filteredCount={list.length}
+                    rightSlot={
+                      bYear ? (
+                        <Button variant="secondary" size="sm" className="h-8 px-2 text-xs gap-1 shrink-0" onClick={() => setBYear(null)}>
+                          Year: {bYear} <X className="size-3" />
+                        </Button>
+                      ) : undefined
+                    }
+                  />
+                  <div className="rounded-lg border">
                   <Table>
                     <TableHeader>
                       <TableRow>
@@ -3090,6 +3065,7 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
                       ))}
                     </TableBody>
                   </Table>
+                  </div>
                 </div>
               );
             })()}

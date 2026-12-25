@@ -14,6 +14,7 @@ import {
 } from './components/ExplorerView';
 import { EcosystemView } from './components/EcosystemView';
 import { LineageView } from './components/LineageView';
+import { ThreatBlogsView } from './components/ThreatBlogsView';
 import { FieldGuideDrawer, DrawerCardItem } from './components/FieldGuideDrawer';
 import {
   exportFullWorkbookXlsx,
@@ -46,10 +47,11 @@ import {
   RefreshCw,
   Download,
   FileSpreadsheet,
-  FileText
+  FileText,
+  Newspaper
 } from 'lucide-react';
 
-type MainView = 'explore' | 'compare' | 'groups' | 'victims' | 'breaches' | 'ecosystem' | 'lineage';
+type MainView = 'explore' | 'compare' | 'groups' | 'victims' | 'breaches' | 'blogs' | 'ecosystem' | 'lineage';
 
 export function App() {
   const [data, setData] = useState<UnifiedData | null>(null);
@@ -197,6 +199,22 @@ export function App() {
       breachOnly: false
     });
     setView('explore');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleExploreVictim = useCallback((victimTitle: string, groupName?: string) => {
+    setDrawerStack([]);
+    setFilters({
+      group: groupName || null,
+      sector: null,
+      country: null,
+      period: 'all',
+      fromYm: null,
+      toYm: null,
+      q: victimTitle,
+      breachOnly: false
+    });
+    setView('victims');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -430,6 +448,20 @@ export function App() {
             </Button>
 
             <Button
+              variant={view === 'blogs' ? 'default' : 'ghost'}
+              size="sm"
+              className="gap-1.5 shrink-0 px-2.5 text-xs sm:text-[0.8rem]"
+              onClick={() => {
+                setSheet(null);
+                setDrawerStack([]);
+                setView('blogs');
+              }}
+            >
+              <Newspaper className="size-3.5" />
+              <span>Blogs</span>
+            </Button>
+
+            <Button
               variant={view === 'ecosystem' ? 'default' : 'ghost'}
               size="sm"
               className="gap-1.5 shrink-0 px-2.5 text-xs sm:text-[0.8rem]"
@@ -503,6 +535,15 @@ export function App() {
           moveTip={moveTip}
           hideTip={hideTip}
         />
+      )}
+
+      {view === 'blogs' && (
+        <main className="max-w-[1440px] mx-auto px-3 sm:px-5 py-5">
+          <ThreatBlogsView
+            onExploreGroup={handleExploreGroup}
+            onExploreVictim={handleExploreVictim}
+          />
+        </main>
       )}
 
       {view === 'lineage' && (

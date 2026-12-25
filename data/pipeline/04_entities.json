@@ -1,0 +1,6037 @@
+{
+  "stage": "entity-match",
+  "input": "data/pipeline/02_articles.json + snapshot-latest.json.gz",
+  "generatedAt": "2026-12-25T18:02:16Z",
+  "count": 760,
+  "articlesWithMatches": 168,
+  "byArticle": {
+    "e20a35b45bf7aaf4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "Anacron"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b53c2986a4bf29d6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1a034c3c76a420e8": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "Lazarus Group",
+        "Lazarus"
+      ],
+      "malware": [
+        "BLINDINGCAN"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "959925edd58a1037": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b9ca2ca4fb5a1a14": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "Anacron"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7817774d5d0affaa": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "29356c40f4d45a35": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6db379bbc81eb79d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8d21d54ccc562870": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Wireshark"
+      ],
+      "linkedVictims": []
+    },
+    "b5b04824c8587756": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Curl",
+        "Wireshark"
+      ],
+      "linkedVictims": []
+    },
+    "7e4cdd39d8548fee": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "500c5ebc8d82d82f": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "Salt Typhoon"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d99f24c7d7d13030": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "512773064f913250": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "236186317ee4ec0f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0c1b668ca4418792": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "58f4d3493225aaf3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "a71864a518900ff6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "af18d1c017e4f059": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "149133e2d413c7a4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1b7ae7f779631e12": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Shodan",
+        "OpenSSH"
+      ],
+      "linkedVictims": []
+    },
+    "355e25057fd518ae": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "08ed2dd594a42345": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ce0a01345b9eb5a2": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1d81e82624abee63": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "345cdcb168dd43d0": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "244cc95ac6cd204c": {
+      "ransomwareGroups": [
+        "Booba Project",
+        "The Gentlemen"
+      ],
+      "threatActors": [
+        "The Gentlemen",
+        "Booba Project"
+      ],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "31a63791d215f879": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2acac6b73ab1058d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "48310d2a9a64b753": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f2a2a378d4c3ab52": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "07f5519c41b49174": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c15c7b0015660e5a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a4d4fba3af4d839c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b3c8df720cee7c15": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2ad78352372629f6": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "Storm-0940"
+      ],
+      "malware": [],
+      "tools": [
+        "ARTEX",
+        "ConnectWise",
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "929ffc98f1f0c002": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "91b1498e93754f49": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "61aef9add26e5afe": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b5474ab7a02857f5": {
+      "ransomwareGroups": [
+        "Cl0P"
+      ],
+      "threatActors": [
+        "Cl0p"
+      ],
+      "malware": [],
+      "tools": [
+        "ScreenConnect"
+      ],
+      "linkedVictims": []
+    },
+    "c231f62fa3408ae2": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8d6fb431b6771e50": {
+      "ransomwareGroups": [
+        "underground"
+      ],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "fbf40d3e5166d55d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "fd56b5cbea44658e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "789d5377403fddd6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4458228db7165350": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a47d002bb0a2e760": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0abda17ccc7f5005": {
+      "ransomwareGroups": [
+        "Redwire"
+      ],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3380de9b3fc1eca4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4dd3bd62ddb05d27": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "Scattered Spider"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "54049e9b12cae2ee": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "97dd3880847afd9a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0d3d09ed0caa8ff1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4664bbacdfcd35bb": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "793a4f6dfdb458c1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d8c3119d64c6f2b4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "48b1fa654dd59d51": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "06bbdc7dd2993926": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c64642f5acc640f9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6ecc14606646cf05": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8e485a1889e463ab": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a4f27b69839e1c8c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b591cf176e8d1df6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3fe81aa9c96b1a38": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a9486fa21102262b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e20c2abcfe640c78": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "270bce885997760a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6f67fac03669ff07": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8c055eb548d93f6e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "4f951f41fa796d25": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1591fcd2433e4fb8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4ec7d1bac5d1045a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e075e7e39ca8781d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Certutil"
+      ],
+      "linkedVictims": []
+    },
+    "3219a00f04be9508": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "e72598bfd4929aac": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f7ac168416fa19f9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c1b51ed48e76d044": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3044b5e980f26469": {
+      "ransomwareGroups": [
+        "Cl0P"
+      ],
+      "threatActors": [
+        "Cl0p"
+      ],
+      "malware": [],
+      "tools": [
+        "Rubeus",
+        "Impacket"
+      ],
+      "linkedVictims": []
+    },
+    "33d081bb4308c8b9": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "BlueNoroff"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "308eb8034c5bb192": {
+      "ransomwareGroups": [
+        "underground",
+        "Cl0P"
+      ],
+      "threatActors": [
+        "Cl0p"
+      ],
+      "malware": [],
+      "tools": [
+        "ScreenConnect"
+      ],
+      "linkedVictims": []
+    },
+    "a05aa314a345085b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "333b82c6454640ef": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "01f3694520c7c083": {
+      "ransomwareGroups": [
+        "shinyhunters"
+      ],
+      "threatActors": [
+        "ShinyHunters"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "103d800d193f97bd": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "03e08597edede43f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1275d9a358d9f7db": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "54b25a0b61cc7207": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "cff8b466aade372b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "02c455e249e08c9a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5afb29413c9a6b4e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f3449fcf073e300b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "93602a7abf7a5d91": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "Archetyp"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "274032c4af2c78e3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2b58a55869d5c2f8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e751f62ed517f95a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f3f81b378d71d086": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "bf5cae539fd59ecf": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3e2165c83fe67631": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "Archetyp"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a975261c6ae60f38": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "9cf35704c6e8993b": {
+      "ransomwareGroups": [
+        "shinyhunters"
+      ],
+      "threatActors": [
+        "Scattered Spider",
+        "ShinyHunters",
+        "BreachForums"
+      ],
+      "malware": [],
+      "tools": [
+        "Empire"
+      ],
+      "linkedVictims": []
+    },
+    "11da7a6afb9df310": {
+      "ransomwareGroups": [
+        "Booba Project"
+      ],
+      "threatActors": [
+        "Booba Project"
+      ],
+      "malware": [],
+      "tools": [
+        "ARTEX",
+        "Cobalt Strike",
+        "Sliver",
+        "BloodHound",
+        "SharpHound",
+        "Certipy",
+        "WinRM",
+        "PowerShell",
+        "Nltest"
+      ],
+      "linkedVictims": []
+    },
+    "a50a43c79d4c620b": {
+      "ransomwareGroups": [
+        "shinyhunters"
+      ],
+      "threatActors": [
+        "ShinyHunters",
+        "BreachForums"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "736612ecf12ed00d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9715a084e8b2db60": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "dd92aac9d89f0160": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "337447373090f897": {
+      "ransomwareGroups": [
+        "shinyhunters"
+      ],
+      "threatActors": [
+        "ShinyHunters"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ff19f4154fff0bdb": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7bc89b3673151243": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d25667245801918d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2d8286c6ac5c37eb": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "21c67fe30bd2029d": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "Silver Fox"
+      ],
+      "malware": [
+        "ValleyRAT"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "bf4cbc5b8cc44b00": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "295a25a62ac8a259": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7c828aa28b47cf07": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "Mirai"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e8f9bf2ae1bbb7c2": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "efed9f76f4b66c3f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "73d0c4448500b862": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX",
+        "BloodHound",
+        "Impacket",
+        "NetExec",
+        "WinRM",
+        "PowerShell",
+        "Masscan",
+        "Nmap",
+        "Nuclei",
+        "Shodan",
+        "FOFA",
+        "Gobuster",
+        "Ffuf"
+      ],
+      "linkedVictims": []
+    },
+    "bdbb34321cc4b02e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2150fa29b7fa4054": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0843864877018e3b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b5adacb2321c57a3": {
+      "ransomwareGroups": [
+        "lapsus$",
+        "shinyhunters"
+      ],
+      "threatActors": [
+        "Scattered Spider",
+        "Lapsus$",
+        "ShinyHunters",
+        "Shiny Hunters",
+        "BreachForums"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0040844b34e93b3f": {
+      "ransomwareGroups": [
+        "shinyhunters",
+        "Blackcat"
+      ],
+      "threatActors": [
+        "ShinyHunters",
+        "BlackCat"
+      ],
+      "malware": [
+        "ClickFix",
+        "BlackCat"
+      ],
+      "tools": [
+        "ConnectWise"
+      ],
+      "linkedVictims": []
+    },
+    "ccb5ef5565e7d459": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "BlueNoroff",
+        "Volt Typhoon"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c5e761caf55380e2": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6bbd18f9053e9eff": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "64d0ad083c16361e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "70e7cc9552d3c1ac": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "caa805b824a98fa8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "656b04257dac10fd": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "b2bcd6346d267735": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "bc5697cd3cf6469e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7a9ba1d8f3358dff": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "43c3e029369813e5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9193ca2e1f6046be": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3886ac6ee9803454": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3caf7667a0108ef4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "64c9a29ff2bc00dc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "237f9ceaedca1265": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "492f9b46b46e28d3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "69409391dcca332b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "Lumma Stealer",
+        "ClickFix",
+        "Lumma"
+      ],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "6ef2aa8a40362a04": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "712f9ddd456c9f3f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9b0476340146385d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4eddf3e0612cea9d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3445e4b24e1fa33c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "dac1308081e24a48": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "861696429a23a613": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2c99498adffc5182": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1496a28f9cd5e789": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "abbad10130c942a9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0841f86686a722e7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6842dc17ec396b10": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "cc0805a8f1cfd995": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f2b31041d236f9a1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f820ea709164325d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "191306ef4e6f45c4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "dcffc89b6f20ca6f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Metasploit",
+        "Meterpreter",
+        "PowerShell",
+        "Certutil"
+      ],
+      "linkedVictims": []
+    },
+    "73bebdd06a33e11b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "94e033c1ef77c873": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e1474d90485b70f6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9146fd3e23ed53cb": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c7af86e51d33955a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [
+        "ScreenConnect",
+        "ConnectWise"
+      ],
+      "linkedVictims": []
+    },
+    "74d895ac5f3515e8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a7f4d78e53b2dc5d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "45fe1c412d6498bc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2bd2e75cb227c591": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c2b894121577beff": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "725df4eb37f79e50": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "892bd56fb5533e90": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5a1980c1988ffc52": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d457d4f47937b0f7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "af1fcb95c075e132": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1a4b4bb3f56f203a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a9d9c2845c9fdb0b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "534a0c47b29588de": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a0648b0097d0a2f4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7ee42d518a191b45": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "397dab330672dc33": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e164c92de51000c3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f9a8b23a89fb60bd": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9081b49b64df400b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5cc749aa93f8ddda": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f8a04d2fdf955753": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "818c5768af1a0cb8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f3c678c4ee36afd1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "dd696fedf8d0b9c2": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6c180df510c9a048": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "Silver Fox"
+      ],
+      "malware": [
+        "ValleyRAT"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6ff1239756d73638": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a6bbe617fdb1af77": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8901de2c16adeafc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "7e028d53d439944d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c833047ec9875b47": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "63680ff5e096b169": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e23978a4067d1265": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d266b3be378a1730": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ec808144fdb9997d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "246b98998b4a2be3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f37c77bac4c34efb": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "278e30a66b3ef7c6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3ddb52a441637c6a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8164ace53abbdefb": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "932be1cc96b635b1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "86fef7f460a47f53": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ca86d85d013aea85": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "af6cc6bb2ca6734f": {
+      "ransomwareGroups": [
+        "underground"
+      ],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5a357a920f27ce6b": {
+      "ransomwareGroups": [
+        "akira"
+      ],
+      "threatActors": [
+        "Akira"
+      ],
+      "malware": [
+        "ClickFix",
+        "Akira"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "66662b171664037e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "684789a173366d8b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e46525365e0547b7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0ff84fed05edda26": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "43ec21d9b86599ff": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "43d9ac88f64477e7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "00298a31d02f46a7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c308a03cc405f4b4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0b800e6a66f8298d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2996e85fd09019d5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "652047ddf3530335": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e41b7aeb875617fc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5ec19ba68117c97e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4c187f11e1840e05": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "fba74147c8a8490f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5e7d7df14e097978": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "13ec58c57b993e67": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "68173a704666bd3a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ed76fc4433e88c58": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "02cc7869213cb1c6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a6e45c30f2901420": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "708f0d816b50c740": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "18a8f2f67d7b8ddc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9899deee36c60c27": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3f6148b68b3bf0a6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e4ecb6da9d95a112": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "53ccede5130ce8b5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "bcd2b6e5002fddf8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "73f1d06542a14ab3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Cobalt Strike",
+        "Certutil"
+      ],
+      "linkedVictims": []
+    },
+    "fa2520f70da19539": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3ca778241461d5be": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c88985c255f744c8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "717eb19818164105": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "dacd627925a21f3d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "16149837b78154fc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e49371dcb3dae8ba": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "eadd202bd9629e7f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "cd71043d72901332": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "688d050c9b7d7e9c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "76a7bbcd8c797bd3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7b1e4f4683ea56b3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a0b424260c08aea0": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ceed1e59aaf75682": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "84c7488b5c0d9c7b": {
+      "ransomwareGroups": [
+        "Inc Ransom"
+      ],
+      "threatActors": [
+        "INC Ransom"
+      ],
+      "malware": [
+        "INC Ransom"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3c72fbbc6ebb786e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "609105b068089f96": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "be2c7fd9c62ae12d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "af2ba41796a23379": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a55e01e3a2a41ea8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2d18873c0a8c1d40": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "25fccf9df3fabbff": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1d7447936065563e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "060ccb7239dabcea": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f6332e48a957833f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c4289faf79d08915": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ec54e7d15b2feb92": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "979a9be083d54e48": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "61d1903c5dbf853f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Metasploit"
+      ],
+      "linkedVictims": []
+    },
+    "5024524b0f3f1691": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ba4558b64bcd668f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9f8fa196a1f04f68": {
+      "ransomwareGroups": [
+        "underground"
+      ],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX",
+        "Censys"
+      ],
+      "linkedVictims": []
+    },
+    "3bc1226f6c10be62": {
+      "ransomwareGroups": [
+        "rhysida",
+        "Vice Society"
+      ],
+      "threatActors": [
+        "Vice Society",
+        "Vanilla Tempest",
+        "Rhysida"
+      ],
+      "malware": [
+        "ClickFix",
+        "Rhysida"
+      ],
+      "tools": [
+        "Havoc",
+        "Impacket",
+        "WinRM",
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "5d490b5b0726077f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a2a123c48734bd40": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "60487b18e1191178": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f01c21f5df2ef604": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "af70d9bd71e2e700": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "cac03681124e0dfc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "066f79af961a4047": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4d78e6cfa35c4916": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f58ec63d72c96e4a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d151caade2fef17a": {
+      "ransomwareGroups": [
+        "Redwire"
+      ],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "acb43ccfffaa77ff": {
+      "ransomwareGroups": [
+        "krybit",
+        "The Gentlemen"
+      ],
+      "threatActors": [
+        "UNC3886",
+        "The Gentlemen"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2b42c6c24332b6bf": {
+      "ransomwareGroups": [
+        "Redwire"
+      ],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3e6b682001d0a82b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "49e7d9c0e64f60af": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "85b9e5dcfc856a95": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a054b7191c860068": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1e64354fdf3d7ace": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9fa8a75a384ef94d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "c5edd0aacf710741": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ScreenConnect",
+        "PowerShell",
+        "Cscript"
+      ],
+      "linkedVictims": []
+    },
+    "2dd4128428d98771": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "56c6dab42d0ee630": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d39b55033a9459a0": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "05d56bd23e1c1afa": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4697d64897f313be": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "53894a3d6465ef29": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d4fc128c885de35c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c0d8ae602d426e63": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Rsync",
+        "OpenSSH"
+      ],
+      "linkedVictims": []
+    },
+    "ff54bb598a14b013": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9638e09fdefbed00": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "43711e9b8a949ccf": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "Pikabot",
+        "XMRig"
+      ],
+      "tools": [
+        "ARTEX",
+        "WinRM",
+        "PowerShell",
+        "WMIC"
+      ],
+      "linkedVictims": []
+    },
+    "b669c8655ef7c8ad": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix",
+        "Matanbuchus"
+      ],
+      "tools": [
+        "Impacket",
+        "SMBExec",
+        "WinRM",
+        "PowerShell",
+        "Nltest"
+      ],
+      "linkedVictims": []
+    },
+    "01960d9d113fa0fe": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "05f7bb79e195b8f4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c42b52eaaadd27d1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4c54a2c7e8508ba1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6825fd9bf9c77a4c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "786db45c3f33c385": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9e63f7f03d483c74": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "aa5e65d6468daaa0": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "81575871d4695b36": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "98c33e08f7754277": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8c92ee27ddf085f6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0e57901bc8fe5af7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5fe26e5e9285c84f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "65a4b832b6a1c938": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1eb1a0c9f2bbd2e9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d7f0924d219c0d15": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX",
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "0200a934a9174ce3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "14a6436aaf2efbe5": {
+      "ransomwareGroups": [
+        "mallox"
+      ],
+      "threatActors": [],
+      "malware": [
+        "Mallox"
+      ],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "6a8be1d8e01ebc48": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b1149635f405707a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c157087e4efda944": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0523098e828357b0": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "00f658beba86e889": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "dd800cac0cab5331": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f2f5b571ce12891d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "277fcc96c34930be": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "83d46b96bd270957": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c21cd2555f3203e0": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "69cb2faea04d6df8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d025fa5f49ee6795": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0ce43db70fdd1cc3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "059adbe85affff18": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "329284ea7df0358e": {
+      "ransomwareGroups": [
+        "Booba Project"
+      ],
+      "threatActors": [
+        "Booba Project"
+      ],
+      "malware": [],
+      "tools": [
+        "Tor"
+      ],
+      "linkedVictims": []
+    },
+    "7fc521142999e141": {
+      "ransomwareGroups": [
+        "akira",
+        "alphv",
+        "blacksuit",
+        "chaos",
+        "kazu",
+        "lockbit",
+        "Blackcat"
+      ],
+      "threatActors": [
+        "BlackSuit",
+        "Akira",
+        "LockBit",
+        "BlackCat",
+        "ALPHV"
+      ],
+      "malware": [
+        "LockBit",
+        "BlackCat",
+        "ALPHV",
+        "Akira",
+        "BlackSuit"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a4dc86bc65070288": {
+      "ransomwareGroups": [
+        "Tommyleaks",
+        "akira",
+        "conti",
+        "karakurt"
+      ],
+      "threatActors": [
+        "Karakurt",
+        "Akira"
+      ],
+      "malware": [
+        "Akira"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "17d571d1721aeda6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e69e3525fd44ad96": {
+      "ransomwareGroups": [
+        "pear"
+      ],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7d5f097a3ed9f31b": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "CyberAv3ngers"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2d099c20ed55b1a5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ab31c75f2f11f51f": {
+      "ransomwareGroups": [
+        "NotPetya"
+      ],
+      "threatActors": [
+        "Turla",
+        "Sandworm"
+      ],
+      "malware": [
+        "NotPetya"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "89f4fff0c56d76b6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7187a1d8e14afd32": {
+      "ransomwareGroups": [
+        "bluesky",
+        "dragonforce"
+      ],
+      "threatActors": [
+        "DragonForce"
+      ],
+      "malware": [
+        "DragonForce"
+      ],
+      "tools": [
+        "Mimikatz",
+        "AnyDesk",
+        "SimpleHelp",
+        "PsExec",
+        "PowerShell",
+        "Nltest",
+        "Netscan",
+        "SoftPerfect",
+        "7-Zip"
+      ],
+      "linkedVictims": []
+    },
+    "2baa0ea5d6709f9c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "aff40d44b7dfe29c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "dbe3e58ab6846be2": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "SocGholish"
+      ],
+      "tools": [
+        "ARTEX",
+        "PuTTY",
+        "AnyDesk",
+        "TeamViewer",
+        "WinSCP",
+        "FileZilla",
+        "PowerShell",
+        "Rundll32",
+        "Cscript",
+        "Wscript",
+        "OpenVPN"
+      ],
+      "linkedVictims": []
+    },
+    "be30c138523f9e0e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e3642f1d71463d28": {
+      "ransomwareGroups": [
+        "akira",
+        "aurora",
+        "nightspire",
+        "The Gentlemen"
+      ],
+      "threatActors": [
+        "The Gentlemen",
+        "Akira"
+      ],
+      "malware": [
+        "Akira"
+      ],
+      "tools": [
+        "WinRM"
+      ],
+      "linkedVictims": []
+    },
+    "e5dc5938f3f6b769": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8c8f2f3fb2bf405b": {
+      "ransomwareGroups": [
+        "akira"
+      ],
+      "threatActors": [
+        "Akira"
+      ],
+      "malware": [
+        "Akira"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "dfe1632f6631d0b2": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "860b8c99f41c0fa4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d9c9bfbd9f1d3bdd": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "23ee196d7203101f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7adcdbc751aa4494": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7bb9572f2d6a1cc7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "03ade0e1c4da372e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "891a414a100159e5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "898c6464c1b008c7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "61c2d53483995818": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "bf850b9468922aab": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b9b5ae5da7aee7c8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "faa2dda03556962b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9715289c95729577": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "bf1601f51e87cd75": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "884bf4bb48cdc6ff": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f78f25fc8e8c0eb5": {
+      "ransomwareGroups": [
+        "akira"
+      ],
+      "threatActors": [
+        "Akira"
+      ],
+      "malware": [
+        "Akira"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "391332787282f585": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1c675b23fd6db7a7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ce2794fd6c5a4135": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4bbb854441cce60c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "bf2e7a28eb1e3f48": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "TeamViewer"
+      ],
+      "linkedVictims": []
+    },
+    "69e168621df9b11b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Sliver"
+      ],
+      "linkedVictims": []
+    },
+    "e09c4e9a2870d8e0": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "33205b2c90ccf9f7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a8f80b84465a8b23": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "4e897eff3b0ce097": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "483f937385b5f7fd": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "1522aea5f2ad1804": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "Turla"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5c6824066ad9658c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ae974a2158d68d12": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "15777dabaecf73c1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2e140b33a2178cb5": {
+      "ransomwareGroups": [
+        "mallox"
+      ],
+      "threatActors": [],
+      "malware": [
+        "XMRig",
+        "Mallox"
+      ],
+      "tools": [
+        "WinRM",
+        "PowerShell",
+        "Certutil",
+        "Wscript"
+      ],
+      "linkedVictims": []
+    },
+    "d4d2af9b348dd39a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c5bbfe2ac31776aa": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5ed26230f5ec4664": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ce55a6ec022abdc6": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "APT41"
+      ],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "50f4aacab0e1e96f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "093a3ce70b0e05a2": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b53b9adbc16472c2": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ffede76249c985df": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "APT3"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "05135b739b79bc5b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Havoc"
+      ],
+      "linkedVictims": []
+    },
+    "78a5104c9a35517d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e3cb61bb1cd360ab": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Wscript"
+      ],
+      "linkedVictims": []
+    },
+    "fb3e63c88bd8f107": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7e666c8561454790": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "292568bfb2dd3f5d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0dc3bec0db5c9c01": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2db0cc67e94953b6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX",
+        "PowerShell",
+        "Certutil"
+      ],
+      "linkedVictims": []
+    },
+    "370ab31be7e81d1b": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "Turla"
+      ],
+      "malware": [],
+      "tools": [
+        "PsExec"
+      ],
+      "linkedVictims": []
+    },
+    "351cb2b1df9c9017": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "fbd865ce158a061b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "747319368ff03fcd": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b9586032f91b190c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1e5efaf186f371a5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c88ce3ac6b979191": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4e4babceed0bc230": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d0778446be3fc5b8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0d050d0a2e1157bd": {
+      "ransomwareGroups": [
+        "blacksuit",
+        "chaos",
+        "conti"
+      ],
+      "threatActors": [
+        "BlackSuit"
+      ],
+      "malware": [
+        "BlackSuit"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "99b292fc730de49b": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "Salt Typhoon"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3eb49802400ec65b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b54d0e4b953a6716": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a828ae62b0d872e9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "70e95a10eac110f1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "a7d28d7e83f4720f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c01f44f4e6132d3d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "51e0cf36d7ce30fc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1b26112c146fc375": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "92816ec7acd8d848": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "95ba4e296d001275": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9c4e2559dc9615d9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "cc540a0c6027b7f1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7d1b3c3c2e08f88f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ef60ad058bb113ab": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "90194a654eeaea2c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "1dbaedce1ca1b37a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "702e6cfea02d2e3c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8fa6a0a9720d425c": {
+      "ransomwareGroups": [
+        "shinyhunters"
+      ],
+      "threatActors": [
+        "ShinyHunters"
+      ],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "f2d3f2389a455830": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f334727954285be1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b777acc769fc10f5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e389e2990e2ffa63": {
+      "ransomwareGroups": [
+        "blacksuit",
+        "chaos"
+      ],
+      "threatActors": [
+        "BlackSuit"
+      ],
+      "malware": [
+        "BlackSuit"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "38239fe1baf98aeb": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d6e0f165296331d7": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "APT28"
+      ],
+      "malware": [],
+      "tools": [
+        "Cloudflare Tunnel"
+      ],
+      "linkedVictims": []
+    },
+    "19f4270a4a3bfd9c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ca662c319a0160e7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "79ac32ee0c903f16": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "61b8cdb0475331d5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c6e4e9d35fa957d9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "567c1d5e6b7ce318": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d643e297380a4d2d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "73f531d940a3cc44": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4b47a713dd435d7c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "dc2b27ca8faded0f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "507423f05a0cbf79": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7439ef6d511e00b4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7947fd21641ad574": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "308be684dd6a1e69": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "37d2927d0d823757": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "07d2bfde15b0670f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6c191db69bb73537": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "162952dfcef95f7a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "dfc768aefd1c4745": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1019b80de5e9edc9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "7e27685ee0760e88": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "35c3cef3576b1f69": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "34d4aebbbdc025dc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "65410d09bff03b02": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3452fe20104f71c1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a7fcf3635d256d61": {
+      "ransomwareGroups": [
+        "shinyhunters"
+      ],
+      "threatActors": [
+        "ShinyHunters"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "37d33bf973e69dec": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d9c92f87278d2306": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e5778afaf4b2940b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5a6cbae676f30661": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2ae754d780f21b55": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "60e890dcc80c06b7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "94a96fdcf5d62cde": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8e409a758871572f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d0c85415aaa78f0a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f956fb7669a3f649": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d25b8e9783684876": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2f3dbfdab34e962c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "1120d2952d53e2e8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4842420297362872": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "Remcos",
+        "XWorm",
+        "QuasarRAT"
+      ],
+      "tools": [
+        "ScreenConnect"
+      ],
+      "linkedVictims": []
+    },
+    "9c6cc463bc568f5a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8996557c01760d9c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "bf5e23c06e1b86f6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c888781ea4963128": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "bc590a9d4d3129ca": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "de2d04697837d65c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6ca7b4c1f116a83e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0a78c5030344a034": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c2a5da038177df1c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d1c7145f4983e646": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Cloudflare Tunnel"
+      ],
+      "linkedVictims": []
+    },
+    "995d697fb7aca20a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5ce71165dfb052fa": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Cobalt Strike",
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "33f6785d4735a95c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4efbbdf1d434e7b7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "36195e8de2e551f9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Chisel",
+        "WinRM",
+        "Rsync"
+      ],
+      "linkedVictims": []
+    },
+    "c295968e989f561c": {
+      "ransomwareGroups": [
+        "Cl0P"
+      ],
+      "threatActors": [
+        "Cl0p"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c7da010ead1f8a49": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "180c455b0154719c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6796bc275394c335": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "be42a82a217addd4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e0e092095812203b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "73e283f9ebc99267": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "bfb90c4e807ad617": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "39733d752a9cdc23": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "698cf4be909cc6dc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3afb3ea310795702": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "26a85b116311b546": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "336e0ce7e8e4586e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c9cc78adb520ae5f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2ac9dec2597254a1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e796232c43d6b382": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3fc67faed671041e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b49bbd8aa9d894a2": {
+      "ransomwareGroups": [
+        "shinyhunters"
+      ],
+      "threatActors": [
+        "ShinyHunters"
+      ],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2cac1da9bf1daa2f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "671702f3fca85e44": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [
+        "ARTEX",
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "c9e11de9164cd187": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ce10220cd058e4ae": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "54eb9a245505e2f2": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ad9199cb8584362c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Shodan"
+      ],
+      "linkedVictims": []
+    },
+    "e8f6b91cd5774079": {
+      "ransomwareGroups": [
+        "Emperador",
+        "akira"
+      ],
+      "threatActors": [
+        "Akira"
+      ],
+      "malware": [
+        "Akira"
+      ],
+      "tools": [
+        "BYOVD"
+      ],
+      "linkedVictims": []
+    },
+    "1d5d47d99598ae81": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6c3472564f119873": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c37e5bbeb4f09614": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "86e59be236ca7ba4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f67ff0443902fab1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "fdf264849b7fca93": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "cf35b05754a24172": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6153cc139bc54580": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e02fa5234f6299e3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ecbd3cdb4923e598": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "74be2487b40ebbed": {
+      "ransomwareGroups": [
+        "revil"
+      ],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "659ec257f94de34e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "03855f5ccf4fa6da": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Cobalt Strike"
+      ],
+      "linkedVictims": []
+    },
+    "aacd91816789abb6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d49cc446e1bfc307": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Cobalt Strike"
+      ],
+      "linkedVictims": []
+    },
+    "32abeb0b4bac1e4b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b0cc228482dbf093": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "cd5ba9f020f66dcf": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "cb0be675e5d0824c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7fdfd15714b31317": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "70d03caf778b3247": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2fac49e1faa0955c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "PowerShell",
+        "OpenSSH"
+      ],
+      "linkedVictims": []
+    },
+    "3e52e58bd0f55bbf": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "cc4ac10108b54cd5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "3e61210547ceddd4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [
+        "ScreenConnect"
+      ],
+      "linkedVictims": []
+    },
+    "33cab7928e98601d": {
+      "ransomwareGroups": [
+        "Cl0P"
+      ],
+      "threatActors": [
+        "Cl0p"
+      ],
+      "malware": [],
+      "tools": [
+        "ScreenConnect"
+      ],
+      "linkedVictims": [
+        {
+          "title": "CLOVER.COM",
+          "group": "clop",
+          "date": "2026-08-12",
+          "country": "US",
+          "sector": "Retail & E-Commerce",
+          "website": "clover.com",
+          "matchType": "domain"
+        }
+      ]
+    },
+    "433d32e698ddc97a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f74b2f751269db8a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "f50e5b00b3a86ef4": {
+      "ransomwareGroups": [
+        "blackbasta"
+      ],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "67eacec2ed8a1757": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6af1902a10934520": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "7c15fd53a01f8162": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "22a8a809bdd67cef": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "TeamViewer"
+      ],
+      "linkedVictims": []
+    },
+    "06e9889f2f7d27b1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "bae5892275585b8d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5ab3877327ab12b9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "607006a094eef4ce": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c37e32ce8003f8e2": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "21a118af5a7fd0cb": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e8500bfc9d110e58": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "63908ac8f9c0d2af": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "cfb9986f3870a096": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "94f7774640126989": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b53db712d0ded943": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX",
+        "Cobalt Strike"
+      ],
+      "linkedVictims": []
+    },
+    "02b451a76272843c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "TeamViewer"
+      ],
+      "linkedVictims": []
+    },
+    "156436ddbbc4dd04": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2b82efc0b3e8dae4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b372c25ab869b5cc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0938b47e28379135": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "75bb98afc2d2c0c1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4e49900a32842982": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "59f20920114b291c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8467936eb776ceaa": {
+      "ransomwareGroups": [
+        "akira"
+      ],
+      "threatActors": [
+        "Akira"
+      ],
+      "malware": [
+        "Akira"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c70e756845d948e9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "940dbabdc7e32f79": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5f3a79a9483b4e39": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "38986ea40c4c163b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "TeamViewer"
+      ],
+      "linkedVictims": []
+    },
+    "422d5eee7de2ad27": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3b2f098769486fa4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "184a6af3a18fe8f5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e13b2de7348627ab": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7e5fc40dfafdf580": {
+      "ransomwareGroups": [
+        "Cl0P"
+      ],
+      "threatActors": [
+        "Cl0p"
+      ],
+      "malware": [],
+      "tools": [
+        "ARTEX",
+        "ScreenConnect",
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "0e3642a4ec95bde4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a41179952f244b51": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7ba5cdccf5e30270": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "372747007977091a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4ce45e8eb6bdb33e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "20d60771357a1ad2": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "cb0155aefa4ac046": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "25b12c711f53d1ec": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "26976d8653f2131f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ba472f60314b6bc5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7902961a7a9a2556": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "TeamViewer"
+      ],
+      "linkedVictims": []
+    },
+    "b8d919b7dd6471d6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "948a6179fce41629": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ec032da732ad5af8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d11a636eef7b5a3d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "05387f0b09ce7fd7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9235282579a09067": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "27fbf3ab2ee3cc34": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Wireshark"
+      ],
+      "linkedVictims": []
+    },
+    "af75c21e0ebf65af": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "674808351629a9f0": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "e0730224fe35111a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "94f3bf2a7f05b04e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0b5574bdcccb3625": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5c77d82f12d5ea51": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "400e7dc88988082e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3ccc371bffd4038a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c73bbbf48813a4cb": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7f0a00258ceb5ee5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "161b9f91c0fec8d8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2f1e07f4ee29d656": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "58f33c5158d0277e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c35a2012f81e6001": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d82a403de19bd83f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "59e0e37d0414d79f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f9d22bbd0a96111e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5bbff2bc93b6c3f0": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e638f08d56459926": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1a4371454a0dc721": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c479cb44db15c753": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "294996e8aa9e7720": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0a488363bf8006af": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "472da879aaebc1dc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "502a87dd27e70691": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "186c742f480e5646": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Metasploit",
+        "Meterpreter",
+        "OpenSSH"
+      ],
+      "linkedVictims": []
+    },
+    "e399ddf28875a4c4": {
+      "ransomwareGroups": [],
+      "threatActors": [
+        "Volt Typhoon",
+        "Silk Typhoon"
+      ],
+      "malware": [
+        "QakBot"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a066315a1fbb61b8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix",
+        "MetaStealer"
+      ],
+      "tools": [
+        "AnyDesk",
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "b9e90edbbeed782f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "aed08a179ce440aa": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6dcd4befc65ad7fc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "1d81972618967979": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b28747164e9327a5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2fe91a352c37e690": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7dc9a163ecc1c162": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "759baee8b3a13bdf": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5b341a7601546984": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "793940aac370e01b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d683d40c566b285c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b34a9440190f0770": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1157dacd31f196fe": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7a0e181a647a3cbd": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "edc2f3c402fc8b8b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "529eb14ae2c212f9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0b41cbeabbbbc739": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "213cace9a09f6bd0": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "869f762a382fa4d6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e289d93791f8afe3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ce76d9cadc6a12fc": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "be5b0313a5271793": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3a38bde4fefa12ea": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8ba4b408d4faceb4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b3ffa72191ff7f96": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ad898d1486f37db8": {
+      "ransomwareGroups": [
+        "embargo"
+      ],
+      "threatActors": [
+        "Embargo"
+      ],
+      "malware": [
+        "Embargo"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "dcfb10888b4cb3bf": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "fa2e56f7d1d60b9e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "XMRig",
+        "CoinMiner"
+      ],
+      "tools": [
+        "Shodan",
+        "Rsync",
+        "OpenSSH"
+      ],
+      "linkedVictims": []
+    },
+    "3eb4008308bc8d62": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "174fd8cfd9318cf3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0f9d2c3719d3ef93": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "8a69cf54bbb2748e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "PowerShell",
+        "Shodan",
+        "7-Zip"
+      ],
+      "linkedVictims": []
+    },
+    "e14cc56f12762605": {
+      "ransomwareGroups": [
+        "underground"
+      ],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "AnyDesk",
+        "ConnectWise"
+      ],
+      "linkedVictims": []
+    },
+    "74b1d8ca4103fdf4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d76a77e192dd094a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b49b0e0e128c415a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1d02f67ec82dda9c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5aaea9ffd02216e8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1ebd568fd76e0e9c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "51d23bbd57d3e9bb": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3f77abe571516eb4": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9065187bebf123cf": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "56f63d45e10ca98b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "cb9a511461b24048": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2c2996ac7b32f567": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9a84c23261ae5953": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6b4cd4452552dfc6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8c9e07c24d82057a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c7b610eb86ea2801": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "456662bd5057a8ec": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0798c9cecb2de173": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "466a4248edb08d80": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f991532b4282572c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "959325803a69281e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "967ac4629daa9d64": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "bf09383e586b5fbb": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ec420abb8ae0238d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1957f2d003881b60": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8d563912e88cd0ae": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2868be6549d9b351": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "25cb0d381b846c0e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "786defb9df0e61fe": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "89fda11baa6a094f": {
+      "ransomwareGroups": [
+        "kyber",
+        "Vice Society"
+      ],
+      "threatActors": [
+        "Lazarus Group",
+        "Lazarus",
+        "Salt Typhoon",
+        "Vice Society"
+      ],
+      "malware": [],
+      "tools": [
+        "Gost"
+      ],
+      "linkedVictims": []
+    },
+    "af042f9fc227e8f3": {
+      "ransomwareGroups": [
+        "underground"
+      ],
+      "threatActors": [],
+      "malware": [
+        "XMRig"
+      ],
+      "tools": [
+        "Nmap"
+      ],
+      "linkedVictims": []
+    },
+    "fd73b54879069320": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "784a761b5308b91a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "28521c014aeca975": {
+      "ransomwareGroups": [
+        "Whitearmor",
+        "lockbit"
+      ],
+      "threatActors": [
+        "LockBit"
+      ],
+      "malware": [
+        "LockBit"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "10a8449d6c6775aa": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "96077c624a785662": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ed545c3695111a17": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a019420b1f7e1b5a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5aeab68a3bc82c2d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "eb167ba5c7011be3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "03939c1340568b5b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9871b9bc099d8d5d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Nltest"
+      ],
+      "linkedVictims": []
+    },
+    "81010b3b6959fe5e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "919f0257532e583e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "637eb346f6cbfbbe": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "692dcf944154340f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "16c707b2729bdf6c": {
+      "ransomwareGroups": [
+        "Whitearmor"
+      ],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "fc8927f715533687": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "74a89ca21ace4c75": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7818bac7e14a612a": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "4c12e2276a6f43b3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "OpenSSH"
+      ],
+      "linkedVictims": []
+    },
+    "095b9c24a66c9541": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1f18dd6526a4a9c7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "504e9a3f9e6ce93b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "9d4e2a296b477b3d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1cb738e4608141f5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "e889b72ab26ed001": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "3821056ce961c81f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "b2659a44053d01c8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "43d37b238dc028df": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ca302d39141bee9b": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a102b7da1fa7106d": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8439c1d8d1a4570e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "01eee74796beb9b1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "Mimikatz",
+        "BYOVD"
+      ],
+      "linkedVictims": []
+    },
+    "294816c65a760486": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "538d77c2c7cab670": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d16aa78e7bad6d9f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "Meduza"
+      ],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "349e4d760940a346": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "071f233874eb8617": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "2675f1d861e58c09": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "5ff741ed214f24aa": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "97299bf61aee34e9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "db8ab48f347015ce": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8289e59c49c0323e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "c703e7c4e607a050": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "8fa00f315dca2190": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "a1aca16857ec81b8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0e21d53389490110": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ac076a1f6d3963a5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "6e34c53e954ceae5": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "6a9727a79b9def32": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "df5b3d4ba44f30e3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "fae56e75d1f143a3": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "d989f7d6887667e6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "ada8a44d6c9fa33e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "af9497a879eda8f1": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [
+        "ScreenConnect",
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "312bdd98ad18bed7": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "897b564d6f1604b6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [
+        "ClickFix"
+      ],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "b5845dcfd106c818": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "65ee5a5b0935ecf9": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "27900be5c06e5671": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "0c8e0099839e2dbd": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "74e08bd55c780489": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "1802fe1b5386d870": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "fed00cf74f222417": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "7e47f8e33ee47557": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "PowerShell"
+      ],
+      "linkedVictims": []
+    },
+    "33ee4ab8eb0b1185": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "eb26be830a7fefeb": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "956b0d2e2aecd3cf": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [
+        "ARTEX"
+      ],
+      "linkedVictims": []
+    },
+    "b852217eb127e542": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "cab8c362c90d91f6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "32213a0307af4ca8": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "60f5397ddda86f7e": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "f8ae97dd429d302f": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "667033c327404be6": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "403dd4f2ca743033": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    },
+    "5f77d822e913974c": {
+      "ransomwareGroups": [],
+      "threatActors": [],
+      "malware": [],
+      "tools": [],
+      "linkedVictims": []
+    }
+  }
+}

@@ -9,7 +9,15 @@
     "start": "node server.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "pipeline:daily": "python3 scripts/run_pipeline.py",
+    "pipeline:rss": "python3 scripts/run_pipeline.py --stage rss-fetch",
+    "pipeline:scrape": "python3 scripts/run_pipeline.py --stage article-scrape",
+    "pipeline:iocs": "python3 scripts/run_pipeline.py --stage ioc-extract",
+    "pipeline:entities": "python3 scripts/run_pipeline.py --stage entity-match",
+    "pipeline:summarize": "python3 scripts/run_pipeline.py --stage ai-summarize",
+    "pipeline:merge": "python3 scripts/run_pipeline.py --stage merge-publish",
+    "pipeline:wave3": "python3 scripts/run_pipeline.py --wave3"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

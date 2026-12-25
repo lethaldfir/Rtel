@@ -1,0 +1,47 @@
+{
+  "stages": {
+    "rss-fetch": {
+      "lastRun": "2026-12-25T17:56:32Z",
+      "ok": true,
+      "count": 796,
+      "durationMs": 15899,
+      "message": "Collected 796 articles since 2026-12-01 across 12 active sites"
+    },
+    "article-scrape": {
+      "lastRun": "2026-12-25T17:57:03Z",
+      "ok": true,
+      "count": 760,
+      "durationMs": 30749,
+      "message": "Scraped 760 articles (373 full HTML bodies)"
+    },
+    "ioc-extract": {
+      "lastRun": "2026-12-25T17:57:34Z",
+      "ok": true,
+      "count": 1070,
+      "durationMs": 1948,
+      "message": "Extracted 1070 IOCs across 760 articles"
+    },
+    "ai-summarize": {
+      "lastRun": "2026-12-25T18:06:56Z",
+      "ok": true,
+      "count": 764,
+      "durationMs": 267136,
+      "message": "Summarized 709 new articles (764 total cached)"
+    },
+    "entity-match": {
+      "lastRun": "2026-12-25T18:02:16Z",
+      "ok": true,
+      "count": 168,
+      "durationMs": 284373,
+      "message": "Matched groups/malware/tools/victims in 168/760 articles"
+    },
+    "merge-publish": {
+      "lastRun": "2026-12-25T18:21:55Z",
+      "ok": true,
+      "count": 760,
+      "durationMs": 5645,
+      "message": "Published 760 briefings (1070 IOCs, 72 linked victims, 346 cross-site pairs)"
+    }
+  },
+  "updatedAt": "2026-12-25T18:21:55Z"
+}
